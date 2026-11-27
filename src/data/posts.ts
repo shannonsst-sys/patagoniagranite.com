@@ -18,6 +18,65 @@ export type Post = {
 };
 
 export const posts: Post[] = [
+{
+  "slug": "patagonia-granite-waterfall-island-layout",
+  "title": "Patagonia Granite Waterfall Islands: How to Approve the Slab Layout",
+  "description": "See how to mark a Patagonia Granite slab photo, compare waterfall returns and request a dimensioned cutting layout for a kitchen island.",
+  "date": "2026-11-28",
+  "readTime": "2 min",
+  "image": "/assets/images/products/patagonia-granite/patagonia-granite-slab-01-full.webp",
+  "intro": "A striking crystal on the slab can disappear into a sink cutout. Before reserving material, mark the seating side, sink and both waterfall ends on your island plan. Label the left and right ends as seen from the same point in the room. Send that drawing to the supplier with your request for numbered slab photos.",
+  "sections": [
+    {
+      "heading": "Read the corner from two directions.",
+      "paragraphs": [
+        "Ask for a scaled overlay on the full slab, then ask to see the end panel drawn upright beneath the top. Follow one dark band across the corner. Material removed during cutting can interrupt the line. If both corners cannot align, identify which end guests see from the entrance and compare layouts for that view."
+      ]
+    },
+    {
+      "heading": "Request a layout you can approve.",
+      "paragraphs": [
+        "Include your island dimensions, end heights, cutout locations and destination. Ask for slab identification, orientation arrows, seam positions and separate pricing for the finished returns."
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Which waterfall corner should take priority?",
+      "a": "Mark the approach from the entrance and the seating side on the plan so the fabricator can prioritize the more visible junction."
+    }
+  ]
+},
+{
+  "slug": "patagonia-granite-backlit-slab-video",
+  "title": "Buying Backlit Patagonia Granite: What to Ask for in a Slab Video",
+  "description": "Compare backlit Patagonia Granite slabs using identifiable photos, consistent lighting and a marked panel outline before ordering a bar or reception front.",
+  "date": "2026-11-28",
+  "readTime": "2 min",
+  "image": "/assets/images/products/patagonia-granite/patagonia-granite-slab-01-full.webp",
+  "intro": "A glowing close-up may show only a corner of the slab. For a reception desk or bar, start with the full slab under ordinary lighting. Ask the supplier to include the slab number and mark the panel outline on a copy of the photograph. Check whether the translucent area falls within the piece you intend to buy.",
+  "sections": [
+    {
+      "heading": "Compare the same view twice.",
+      "paragraphs": [
+        "Request a fixed camera position while a light is switched on behind the stone. Ask for the thickness, light source and approximate distance behind the slab. Two videos shot with different exposure settings are difficult to compare. If the camera adjusts automatically, ask to see the material beside an unlit reference in the same frame."
+      ]
+    },
+    {
+      "heading": "Move from the video to a quote.",
+      "paragraphs": [
+        "Send the visible panel dimensions, finish, viewing side and destination. Request separate figures for slab material and cut-to-size fabrication. Have your installer assess a sample with the proposed backing and light spacing before approving the final lighting design."
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Which part of the slab should be light-tested?",
+      "a": "Mark the outline of the finished panel on the numbered slab photograph and ask to see that area under both lighting conditions."
+    }
+  ]
+},
+
   {
     slug: 'patagonia-granite-slabs-buying-guide',
     title: 'Patagonia Granite Slabs: Selection, Thickness & Buying Guide',
