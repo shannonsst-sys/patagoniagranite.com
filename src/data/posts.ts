@@ -19,6 +19,94 @@ export type Post = {
 
 export const posts: Post[] = [
 {
+  "slug": "patagonia-granite-tabletop-template",
+  "title": "Choosing Patagonia Granite for a Round Dining Table",
+  "description": "Use a full-size circle to compare crystal placement on a numbered slab before ordering a custom Patagonia Granite tabletop.",
+  "intro": "A rectangular slab photo can hide an awkward detail about a round table. The corners disappear, and a mineral cluster that balances the full rectangle may sit partly outside the finished circle.",
+  "date": "2026-11-28",
+  "readTime": "2 min",
+  "image": "/assets/images/products/patagonia-granite/patagonia-granite-slab-01-full.webp",
+  "sections": [
+    {
+      "heading": "Compare two positions on the same slab",
+      "paragraphs": [
+        "Ask for a straight-on photograph with usable dimensions. Draw two circles of the finished diameter at the same scale. Mark the portion facing the room entrance and compare the rings around the perimeter. A bold band cut off at the rim can read differently from the same band crossing the center."
+      ]
+    },
+    {
+      "heading": "Quote the finished top",
+      "paragraphs": [
+        "Send the diameter, edge profile, preferred circle and a drawing of the base to the fabricator. Ask for a separate line for edge finishing and a marked photo identifying the approved piece."
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "What should I include with my request?",
+      "a": "Send the diameter, edge profile, preferred circle and a drawing of the base to the fabricator. Ask for a separate line for edge finishing and a marked photo identifying the approved piece."
+    }
+  ]
+},
+{
+  "slug": "patagonia-granite-bookmatch-pair",
+  "title": "How to Verify a Bookmatched Patagonia Granite Slab Pair",
+  "description": "Check face orientation, usable dimensions and the proposed center seam before reserving a pair for a feature wall.",
+  "intro": "Two consecutive slab numbers are a starting point for a bookmatched wall. What you need to approve is the view of the two finished faces beside each other.",
+  "date": "2026-11-28",
+  "readTime": "2 min",
+  "image": "/assets/images/products/patagonia-granite/patagonia-granite-slab-01-full.webp",
+  "sections": [
+    {
+      "heading": "Ask for a paired photograph",
+      "paragraphs": [
+        "Have the supplier label the left and right pieces and show both polished faces in installation orientation. A digitally mirrored copy of one photograph cannot show where the second cut changes the crystal outline. Follow one distinctive crystal across the proposed center joint."
+      ]
+    },
+    {
+      "heading": "Mark the final wall outline",
+      "paragraphs": [
+        "Send wall height, panel widths and the location of fittings. Ask for the cropped elevation with slab numbers visible and compare usable height on both sides. Include your preferred seam position when requesting a pair."
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "What should I include with my request?",
+      "a": "Send wall height, panel widths and the location of fittings. Ask for the cropped elevation with slab numbers visible and compare usable height on both sides. Include your preferred seam position when requesting a pair."
+    }
+  ]
+},
+{
+  "slug": "patagonia-granite-offcut-selection",
+  "title": "Buying a Patagonia Granite Remnant for a Small Project",
+  "description": "Check usable shape, finish and orientation before buying a Patagonia Granite offcut for a shelf or side table.",
+  "intro": "A remnant advertised by its longest dimensions may include a notch from an earlier cut. A rectangle drawn through that notch can make a small project appear to fit when it does not.",
+  "date": "2026-11-28",
+  "readTime": "2 min",
+  "image": "/assets/images/products/patagonia-granite/patagonia-granite-slab-01-full.webp",
+  "sections": [
+    {
+      "heading": "Measure the usable outline",
+      "paragraphs": [
+        "Send a paper template or dimensioned drawing. Ask for a face photo with a ruler and all edges visible. Include the corner radius and the edge that will face the room. Have the shop overlay your piece inside the usable outline and confirm the finishing allowance."
+      ]
+    },
+    {
+      "heading": "Ask for the price of the finished piece",
+      "paragraphs": [
+        "Separate the cost of the remnant from cutting, polishing exposed edges, packing and delivery. Ask whether the quoted offcut is still available and request an updated photo before authorizing work."
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "What should I include with my request?",
+      "a": "Separate the cost of the remnant from cutting, polishing exposed edges, packing and delivery. Ask whether the quoted offcut is still available and request an updated photo before authorizing work."
+    }
+  ]
+},
+
+{
   "slug": "patagonia-granite-waterfall-island-layout",
   "title": "Patagonia Granite Waterfall Islands: How to Approve the Slab Layout",
   "description": "See how to mark a Patagonia Granite slab photo, compare waterfall returns and request a dimensioned cutting layout for a kitchen island.",
