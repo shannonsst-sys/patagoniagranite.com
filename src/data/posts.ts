@@ -19,6 +19,36 @@ export type Post = {
 
 export const posts: Post[] = [
 {
+  "slug": "patagonia-granite-reception-desk",
+  "title": "Selecting Patagonia Granite for a Reception Desk Front",
+  "description": "Map the visible desk front, corner and signage onto numbered Patagonia Granite slabs before requesting fabrication prices.",
+  "date": "2026-12-04",
+  "readTime": "2 min",
+  "image": "/assets/images/products/patagonia-granite/patagonia-granite-slab-01-full.webp",
+  "intro": "A reception desk is usually seen from the entrance, at eye level with its front panels. Before choosing a slab, draw that first view. A crystal cluster that looks impressive on the full slab may sit behind the logo or below the recess at the base.",
+  "sections": [
+    {
+      "heading": "Make an elevation with the sign in place",
+      "paragraphs": [
+        "Mark the counter line, finished floor, recessed base and sign at their actual sizes. Place this elevation over a straight-on slab photograph. Ask for two crops, one with a quiet field behind the lettering and one that brings the strongest crystal toward the approach side. Print both at the same scale and check which sign reads more clearly."
+      ]
+    },
+    {
+      "heading": "Quote the visible faces separately",
+      "paragraphs": [
+        "Label the main face, side return and transaction top. Specify the exposed ends and show which junction customers see first. Request a marked drawing for approval and separate material, fabrication and packing prices. Include the destination and ask the workshop to identify the actual slab IDs available for this layout."
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Which drawing should I send first?",
+      "a": "Send a front elevation with the logo outline, overall dimensions and the return marked left or right as seen from the entrance."
+    }
+  ]
+},
+
+{
   "slug": "patagonia-granite-tabletop-template",
   "title": "Choosing Patagonia Granite for a Round Dining Table",
   "description": "Use a full-size circle to compare crystal placement on a numbered slab before ordering a custom Patagonia Granite tabletop.",
