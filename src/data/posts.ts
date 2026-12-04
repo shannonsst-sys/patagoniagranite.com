@@ -43,7 +43,7 @@ export const posts: Post[] = [
   "faqs": [
     {
       "q": "Which drawing should I send first?",
-      "a": "Send a front elevation with the logo outline, overall dimensions and the return marked left or right as seen from the entrance."
+      "a": "Send a front elevation with the logo outline, overall dimensions and the return marked left or right as seen from the entrance. Add the sign dimensions and mounting position so the workshop can show which parts of the pattern will remain visible."
     }
   ]
 },
