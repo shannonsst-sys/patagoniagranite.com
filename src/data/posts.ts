@@ -1,4 +1,5 @@
 export type Post = {
+  slabLink?: { href: string; label: string };
   slug: string;
   title: string;
   description: string;
@@ -18,6 +19,46 @@ export type Post = {
 };
 
 export const posts: Post[] = [
+{
+  "slug": "patagonia-granite-edge-sample",
+  "title": "Choosing a Patagonia Granite Edge from a Finished Sample",
+  "description": "Compare a straight exposed edge with a built-up edge on Patagonia Granite and ask your fabricator for a quote based on the actual slab.",
+  "date": "2026-12-05",
+  "readTime": "2 min",
+  "image": "/assets/images/products/patagonia-granite/patagonia-granite-slab-01-full.webp",
+  "intro": "A face photograph shows the pattern from above. At a breakfast counter, the edge is often the first part you see. Turn the slab photograph so the seating edge faces you and mark the exact strip you want to evaluate.",
+  "sections": [
+    {
+      "heading": "Ask for two views of one finished corner",
+      "paragraphs": [
+        "Ask the workshop to photograph the top and front of an edge sample together. Include a ruler in the side view and identify the source slab or offcut. A polished edge cut across a large crystal may look quite different from an edge through the finer background on the same slab. Use the sample to approve the shape and finish, then use the slab drawing to approve the visible pattern."
+      ]
+    },
+    {
+      "heading": "Compare a single thickness with a built-up edge",
+      "paragraphs": [
+        "For a straight exposed edge, record the slab thickness and the treatment of the top corner. For a deeper-looking front, ask the fabricator to show the joint and the underside from the seating side. On a striped section, request a drawing showing which strip supplies the front. A deeper face can use material that would otherwise have been available for a return."
+      ]
+    },
+    {
+      "heading": "Request prices for the same run length",
+      "paragraphs": [
+        "Send the marked slab photo, edge length, number of exposed ends and desired finished depth. Ask for two line items covering the same corners and finished ends. Request the extra material allowance separately so you can compare the full cost of each profile."
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "What if the sample comes from another slab?",
+      "a": "Label it as a profile reference. Ask for a close-up along the proposed cut line on the numbered slab before approving the color and mineral pattern at the edge."
+    }
+  ],
+  "slabLink": {
+    "href": "/slabs/patagonia-granite-slab-01/",
+    "label": "View the PAT-01 slab face and detail"
+  }
+},
+
 {
   "slug": "patagonia-granite-reception-desk",
   "title": "Selecting Patagonia Granite for a Reception Desk Front",
