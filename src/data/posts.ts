@@ -20,6 +20,46 @@ export type Post = {
 
 export const posts: Post[] = [
 {
+  "slug": "patagonia-granite-stair-tread-layout",
+  "title": "Planning a Patagonia Granite Stair Tread Layout",
+  "description": "Number the treads, map crystal placement across a flight and request a piece-by-piece fabrication quote before approving Patagonia Granite cuts.",
+  "date": "2026-12-06",
+  "readTime": "2 min",
+  "image": "/assets/images/products/patagonia-granite/patagonia-granite-slab-01-full.webp",
+  "slabLink": {
+    "href": "/slabs/patagonia-granite-slab-01/",
+    "label": "Inspect the PAT-01 full slab and mineral detail"
+  },
+  "intro": "A bold crystal can occupy most of one tread and disappear entirely from the next. Before reserving a slab for a staircase, decide how you want the flight to look from the foot of the stairs. That decision affects how the fabricator groups the cuts and how much usable material the layout requires.",
+  "sections": [
+    {
+      "heading": "Read the proposed cuts in walking order",
+      "paragraphs": [
+        "Number the treads from the bottom up. Mark the front edge and the left side as seen by someone walking upstairs. Ask the workshop to place each numbered outline on the actual slab photo, then arrange the cropped views in stair order. For a turning flight, add an arrow at the landing so that a piece cannot be approved in reverse."
+      ]
+    },
+    {
+      "heading": "Compare a continuous band with evenly distributed movement",
+      "paragraphs": [
+        "If a dark band crosses three neighboring cuts, line up those crops to see whether the band carries across the flight. Then try moving the strongest crystal to the landing and using quieter pieces for the treads. Have the supplier show the slab count for each option. Include riser faces in the drawing when they will be finished in the same material."
+      ]
+    },
+    {
+      "heading": "Send a numbered schedule for pricing",
+      "paragraphs": [
+        "For each piece, list the dimensions from the project drawings, quantity, exposed ends and requested finish. Ask for separate figures for slab material, front-edge work and packing in installation order. Have your project team supply the required stair details and finish specification before releasing the layout for fabrication."
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Can several treads share one item number?",
+      "a": "They can share a dimension code for pricing. Give each finished piece its own location number when its mineral pattern or exposed end determines where it belongs."
+    }
+  ]
+},
+
+{
   "slug": "patagonia-granite-edge-sample",
   "title": "Choosing a Patagonia Granite Edge from a Finished Sample",
   "description": "Compare a straight exposed edge with a built-up edge on Patagonia Granite and ask your fabricator for a quote based on the actual slab.",
