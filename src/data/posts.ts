@@ -20,6 +20,47 @@ export type Post = {
 
 export const posts: Post[] = [
 {
+  "slug": "patagonia-granite-l-shaped-counter-seam",
+  "title": "Where Should the Seam Go on an L-Shaped Patagonia Granite Counter?",
+  "description": "Compare two corner seam layouts on a numbered Patagonia Granite slab before requesting a fabrication quote for an L-shaped kitchen counter.",
+  "date": "2026-12-07",
+  "readTime": "2 min",
+  "image": "/assets/images/products/patagonia-granite/patagonia-granite-slab-01-full.webp",
+  "slabLink": {
+    "href": "/slabs/patagonia-granite-slab-01/",
+    "label": "View the full PAT-01 slab and mineral detail"
+  },
+  "intro": "On an L-shaped counter, a dark mineral band can run straight toward the inside corner and stop abruptly on the return. Before choosing a joint, ask your fabricator which seam positions are feasible for the cabinet layout, access route and sink location. Then compare how the same slab reads in those positions.",
+  "sections": [
+    {
+      "heading": "Draw the counter as you see it from the doorway",
+      "paragraphs": [
+        "Label the long run A and the return B. Mark the wall edges, front edges, sink and viewing direction. On a full photograph of the proposed slab, ask the shop to outline both pieces at the same scale. Keep each outline tied to its slab number so you can identify the exact material in a later revision."
+      ]
+    },
+    {
+      "heading": "Review the joint in two assembled views",
+      "paragraphs": [
+        "For each feasible seam location, request a plan view with the pieces placed edge to edge. Follow one distinct crystal or dark band toward the joint. Does its direction carry onto the return? If it ends abruptly, compare a layout that places a quieter patch at the corner. Inspect the narrow front strip as well as the broader area behind it.",
+        "Ask whether either option changes the slab count or leaves too little material for a backsplash. A drawing that lines up the pattern may still need adjustment after the fabricator measures the room."
+      ]
+    },
+    {
+      "heading": "Request a quote for the layout you prefer",
+      "paragraphs": [
+        "Send the dimensioned plan, slab reference, preferred drawing revision, finished edge list and delivery postcode through the inquiry form. Ask the supplier to itemize material and fabrication and identify which seam positions still need site approval."
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Can the shop turn the return through 90 degrees?",
+      "a": "Ask to see that orientation on the numbered slab photo. Rotating the outline changes the vein direction and may also change whether the piece fits within the usable area."
+    }
+  ]
+},
+
+{
   "slug": "patagonia-granite-stair-tread-layout",
   "title": "Planning a Patagonia Granite Stair Tread Layout",
   "description": "Number the treads, map crystal placement across a flight and request a piece-by-piece fabrication quote before approving Patagonia Granite cuts.",
