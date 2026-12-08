@@ -20,6 +20,45 @@ export type Post = {
 
 export const posts: Post[] = [
 {
+  "slug": "patagonia-granite-round-table-layout",
+  "title": "Choosing the Center of a Round Patagonia Granite Dining Table",
+  "description": "Compare full-scale circle placements on a numbered Patagonia Granite slab and request a tabletop quote with the preferred pattern and edge detail.",
+  "date": "2026-12-08",
+  "readTime": "2 min",
+  "image": "/assets/images/products/patagonia-granite/patagonia-granite-slab-01-full.webp",
+  "slabLink": {
+    "href": "/slabs/patagonia-granite-slab-01/",
+    "label": "Inspect the full PAT-01 slab photograph"
+  },
+  "intro": "A rectangular slab photo can make a striking crystal look ideal for a dining table. Draw the finished circle over it and the same crystal may fall halfway outside the rim. Choose the circle placement before you approve the material.",
+  "sections": [
+    {
+      "heading": "Compare two circles of the same diameter",
+      "paragraphs": [
+        "Ask the workshop to overlay the finished diameter on a scaled photo of the actual slab. In the first layout, center the most distinctive crystal. In the second, move it toward one side and leave a quieter center. Keep the slab ID and the outline visible on both proofs. A cropped close-up alone makes the two placements hard to compare."
+      ]
+    },
+    {
+      "heading": "Preview the top with the table set",
+      "paragraphs": [
+        "Trace a serving platter and a place setting on transparent paper and lay them over each proof at the same scale. If a centerpiece hides the feature you selected, the offset circle may show more stone during meals. Check where dark bands meet the rim from the seats and from the doorway."
+      ]
+    },
+    {
+      "heading": "Ask for a quote against the approved circle",
+      "paragraphs": [
+        "Send the circle diameter, numbered layout, base drawing, requested thickness, edge profile and delivery destination through the contact page. Ask the fabricator to confirm the attachment detail with the base supplier and price the finished top, packing and freight separately."
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How do I identify my preferred placement after the quote?",
+      "a": "Ask for a dated drawing showing the slab ID, circle center and finished diameter. Reference that drawing when you approve the order."
+    }
+  ]
+},
+{
   "slug": "patagonia-granite-l-shaped-counter-seam",
   "title": "Where Should the Seam Go on an L-Shaped Patagonia Granite Counter?",
   "description": "Compare two corner seam layouts on a numbered Patagonia Granite slab before requesting a fabrication quote for an L-shaped kitchen counter.",
