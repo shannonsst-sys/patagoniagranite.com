@@ -20,6 +20,45 @@ export type Post = {
 
 export const posts: Post[] = [
 {
+  "slug": "patagonia-granite-wall-panel-layout",
+  "title": "Planning Patagonia Granite Wall Panels Around a TV",
+  "description": "Mark the screen, panel joints and visible crystal bands on a numbered Patagonia Granite slab before requesting a feature wall quote.",
+  "date": "2026-12-09",
+  "readTime": "2 min",
+  "image": "/assets/images/products/patagonia-granite/patagonia-granite-slab-01-full.webp",
+  "slabLink": {
+    "href": "/slabs/patagonia-granite-slab-01/",
+    "label": "Inspect the PAT-01 slab photograph"
+  },
+  "intro": "A crystal near the center of a slab can disappear behind a television. To select stone for a media wall, start with the parts of the elevation you will actually see from the sofa.",
+  "sections": [
+    {
+      "heading": "Mask the screen on the slab photograph",
+      "paragraphs": [
+        "Draw the finished wall to scale and mark the screen outline, console height and openings from the project drawings. Overlay the panel outlines on the numbered slab photo. Shade the area behind the screen. Compare how much of the strongest crystal remains visible above, below and beside it."
+      ]
+    },
+    {
+      "heading": "Compare the two side panels as a pair",
+      "paragraphs": [
+        "Ask for a front elevation with the left and right pieces shown in installation order. A dark band ending at the screen on one side may reappear higher on the other. Decide whether you want to follow that line across the screen or give each side its own distinct feature. Review the elevation at the intended viewing distance before selecting the cuts."
+      ]
+    },
+    {
+      "heading": "Request a panel-by-panel quote",
+      "paragraphs": [
+        "Send the wall elevation, screen size, slab reference, visible edge details and delivery location through the inquiry form. Ask for panel IDs, finished dimensions, slab count and separate cutting and packing costs. Have the installer confirm mounting and access requirements before releasing the drawings."
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "What if the screen size changes?",
+      "a": "Place the revised screen outline over the approved panel elevation. Review the exposed bands again and give the supplier the revised drawing number before cutting."
+    }
+  ]
+},
+{
   "slug": "patagonia-granite-round-table-layout",
   "title": "Choosing the Center of a Round Patagonia Granite Dining Table",
   "description": "Compare full-scale circle placements on a numbered Patagonia Granite slab and request a tabletop quote with the preferred pattern and edge detail.",
