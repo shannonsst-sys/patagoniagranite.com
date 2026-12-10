@@ -20,6 +20,45 @@ export type Post = {
 
 export const posts: Post[] = [
 {
+  "slug": "patagonia-granite-slab-photo-scale",
+  "title": "Will the Crystal Pattern on a Patagonia Granite Slab Fit Your Island?",
+  "description": "Use slab dimensions and a scaled island outline to check crystal size, position and usable edges before requesting a Patagonia Granite quote.",
+  "date": "2026-12-10",
+  "readTime": "2 min",
+  "image": "/assets/images/products/patagonia-granite/patagonia-granite-slab-01-full.webp",
+  "slabLink": {
+    "href": "/slabs/patagonia-granite-slab-01/",
+    "label": "View the full PAT-01 slab and its detail photograph"
+  },
+  "intro": "A close-up can show the boundary between a pale crystal and a dark mineral band. It tells you little about whether that whole crystal will survive an island cut. For that decision you need a photograph with a known scale.",
+  "sections": [
+    {
+      "heading": "Get one photograph you can measure against",
+      "paragraphs": [
+        "Ask for a straight-on full-face image with the slab ID and measured length and height. Ask the shop to mark the usable boundary. If the left edge looks shorter than the right because the camera was at an angle, request a corrected layout from the shop before using the picture for measurements."
+      ]
+    },
+    {
+      "heading": "Test the feature against the finished outline",
+      "paragraphs": [
+        "For example, on a drawing at 1:20 scale, a 2,400 mm island is 120 mm long and a 600 mm sink opening is 30 mm long. Draw both at that scale. Slide the outline over the scaled slab and check which parts of the crystal fall under the sink, beyond the seating edge or inside the finished top. Label the seating side so the drawing cannot be read backwards."
+      ]
+    },
+    {
+      "heading": "Ask the fabricator to confirm the chosen crop",
+      "paragraphs": [
+        "Send the slab ID, island dimensions, cutout template and marked image with your inquiry. Ask for the shop drawing with the usable boundary, cutting allowances and finished outline shown separately. Request a price for that selection and ask whether a second proposed placement changes the amount of material required."
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Can I approve the layout from a phone screenshot?",
+      "a": "Use it to indicate your preferred area. For cutting approval, request the numbered slab drawing with dimensions, orientation and revision date."
+    }
+  ]
+},
+{
   "slug": "patagonia-granite-wall-panel-layout",
   "title": "Planning Patagonia Granite Wall Panels Around a TV",
   "description": "Mark the screen, panel joints and visible crystal bands on a numbered Patagonia Granite slab before requesting a feature wall quote.",
