@@ -20,6 +20,50 @@ export type Post = {
 
 export const posts: Post[] = [
 {
+  "slug": "patagonia-granite-slab-repair-map",
+  "title": "Buying Patagonia Granite Slabs With Visible Fill or Repairs",
+  "description": "Request a repair map, match close-ups to the full Patagonia Granite slab and check the proposed cuts before agreeing on a purchase price.",
+  "date": "2026-12-11",
+  "readTime": "2 min",
+  "image": "/assets/images/products/patagonia-granite/patagonia-granite-slab-01-detail.webp",
+  "slabLink": {
+    "href": "/slabs/patagonia-granite-slab-01/",
+    "label": "Compare the PAT-01 full slab with its texture close-up"
+  },
+  "intro": "A line across a Patagonia Granite photograph can be difficult to interpret. Before you reserve a slab, ask the supplier to identify any known filled areas or repairs and show their location relative to your finished pieces. The images here illustrate the scale of the stone pattern and make no assessment of the condition of PAT-01.",
+  "sections": [
+    {
+      "heading": "Give each area a reference number",
+      "paragraphs": [
+        "Circle the area on a copy of the full photograph. Label it A and ask for a close-up with a ruler and a second view with light falling across the surface. Ask what treatment the supplier has recorded there, including any work on the reverse. Keep the original photograph alongside the marked copy."
+      ],
+      "image": {
+        "src": "/assets/images/products/patagonia-granite/patagonia-granite-slab-01-full.webp",
+        "alt": "Full Patagonia Granite slab PAT-01 showing the position of contrasting mineral zones",
+        "caption": "Use the complete slab as the reference for every detail photograph."
+      }
+    },
+    {
+      "heading": "Check what remains after fabrication",
+      "paragraphs": [
+        "Overlay the counter outline and cutouts. A mark inside the sink opening may disappear with the waste, while one crossing the finished front edge will remain in view. Ask your fabricator to review any area close to an opening or a joint and confirm whether an in-person inspection is needed."
+      ]
+    },
+    {
+      "heading": "Price the layout you would accept",
+      "paragraphs": [
+        "Send the marked photo, slab number, piece dimensions and exposed edges through the inquiry form. Request one quote using the proposed placement and another showing the cost of moving the cut away from the marked area. Ask whether the change requires another slab."
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "What should I keep with the purchase order?",
+      "a": "Attach the dated condition map, the agreed cut drawing and the supplier’s written description of any work still to be done."
+    }
+  ]
+},
+{
   "slug": "patagonia-granite-slab-photo-scale",
   "title": "Will the Crystal Pattern on a Patagonia Granite Slab Fit Your Island?",
   "description": "Use slab dimensions and a scaled island outline to check crystal size, position and usable edges before requesting a Patagonia Granite quote.",
