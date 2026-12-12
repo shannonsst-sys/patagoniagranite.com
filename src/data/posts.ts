@@ -20,6 +20,50 @@ export type Post = {
 
 export const posts: Post[] = [
 {
+  "slug": "patagonia-granite-paired-bedside-tables",
+  "title": "Choosing Patagonia Granite for a Pair of Bedside Tables",
+  "description": "Compare adjacent cuts for two Patagonia Granite bedside tops and request a matched-pair quote with numbered pieces and finished edges.",
+  "date": "2026-12-12",
+  "readTime": "2 min",
+  "image": "/assets/images/products/patagonia-granite/patagonia-granite-slab-01-full.webp",
+  "slabLink": {
+    "href": "/slabs/patagonia-granite-slab-01/",
+    "label": "View PAT-01 at full slab scale"
+  },
+  "intro": "Two bedside tops can come from the same slab and look unrelated once a bed separates them. Decide which feature should connect the pair before the workshop places the rectangles on the stone.",
+  "sections": [
+    {
+      "heading": "Look at the pair from the foot of the bed",
+      "paragraphs": [
+        "Draw both tops with the bed between them. Label each front edge and the side facing the mattress. Place the lamp bases on the drawing. A crystal that seems dominant in a slab close-up may disappear entirely under a lamp."
+      ]
+    },
+    {
+      "heading": "Compare adjacent cuts with cuts from different areas",
+      "paragraphs": [
+        "Ask for two layouts on a numbered slab photograph. For the first, place both rectangles side by side across one mineral band. For the second, choose two areas with similar proportions of light and dark stone. Crop the four views at the same scale and compare the pairs with the lamp outlines in place. If one top will be rotated, show the rotated view before approving the edges."
+      ],
+      "image": {
+        "src": "/assets/images/products/patagonia-granite/patagonia-granite-slab-01-detail.webp",
+        "alt": "Detail of the light crystals and dark mineral areas in PAT-01",
+        "caption": "Compare the size of each mineral feature with the visible area around the lamp."
+      }
+    },
+    {
+      "heading": "Price the two finished pieces together",
+      "paragraphs": [
+        "Send the length, depth, thickness, corner shape and exposed edges for each top through the inquiry form. Include the base drawings if the tops sit inside a frame. Ask the supplier to price both pieces, identify them as left and right on the approved drawing and confirm packing and delivery costs."
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Does a matched pair require a bookmatched slab pair?",
+      "a": "Adjacent cuts from one slab can share a band or color balance. If you want a mirrored pattern, request photographs of the specific paired faces and review them in their installed orientation."
+    }
+  ]
+},
+{
   "slug": "patagonia-granite-slab-repair-map",
   "title": "Buying Patagonia Granite Slabs With Visible Fill or Repairs",
   "description": "Request a repair map, match close-ups to the full Patagonia Granite slab and check the proposed cuts before agreeing on a purchase price.",
