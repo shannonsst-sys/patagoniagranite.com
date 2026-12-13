@@ -20,6 +20,50 @@ export type Post = {
 
 export const posts: Post[] = [
 {
+  "slug": "patagonia-granite-sample-approval",
+  "title": "What Can a Patagonia Granite Sample Tell You Before You Order?",
+  "description": "Specify a Patagonia Granite sample that answers your buying question, trace it to a slab photograph and record what the sample approval covers.",
+  "date": "2026-12-13",
+  "readTime": "2 min",
+  "image": "/assets/images/products/patagonia-granite/patagonia-granite-slab-01-detail.webp",
+  "slabLink": {
+    "href": "/slabs/patagonia-granite-slab-01/",
+    "label": "Compare the PAT-01 close-up with the complete slab"
+  },
+  "intro": "A small sample might land entirely inside a pale crystal or entirely within a darker patch. Both could come from the same slab. Decide what you need to approve before paying for a sample shipment.",
+  "sections": [
+    {
+      "heading": "Match the sample to the decision",
+      "paragraphs": [
+        "For a finish decision, request a sample with the specified surface treatment and view it beside the cabinet or metal finish it will meet. For a color transition, request a piece that crosses the boundary between two mineral areas. Tell the supplier which boundary matters and ask what size can show it."
+      ]
+    },
+    {
+      "heading": "Trace the sample back to its source",
+      "paragraphs": [
+        "Ask whether the sample comes from the offered slab, a related slab or a general showroom set. Request a photograph of the sample next to its label and a full-face image of the offered slab. If it came from an offcut, ask the supplier to mark its former position where known. Compare the relative amounts of pale crystal and dark matrix in the sample and in your proposed cut."
+      ],
+      "image": {
+        "src": "/assets/images/products/patagonia-granite/patagonia-granite-slab-01-full.webp",
+        "alt": "Full PAT-01 slab showing several distinct light and dark mineral areas",
+        "caption": "Use the full face to review how much of each mineral area your finished piece would include."
+      }
+    },
+    {
+      "heading": "Put the approval in writing",
+      "paragraphs": [
+        "Record the sample ID, date, finish and the decision it supports. Approve the layout separately on the numbered slab drawing. To request a sample quote, send the finish, feature you want to inspect, project dimensions and delivery postcode through the inquiry page. Ask for the sample and courier charges as separate items."
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Should the supplier cut a sample out of the selected slab?",
+      "a": "First ask whether an identified offcut is available. If a new cut is proposed, review its location against your fabrication layout before authorizing it."
+    }
+  ]
+},
+{
   "slug": "patagonia-granite-paired-bedside-tables",
   "title": "Choosing Patagonia Granite for a Pair of Bedside Tables",
   "description": "Compare adjacent cuts for two Patagonia Granite bedside tops and request a matched-pair quote with numbered pieces and finished edges.",
