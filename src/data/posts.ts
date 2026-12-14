@@ -20,6 +20,45 @@ export type Post = {
 
 export const posts: Post[] = [
 {
+  "slug": "patagonia-granite-bookmatched-backsplash-outlets",
+  "title": "Planning Outlet Cutouts in a Patagonia Granite Backsplash",
+  "description": "Map outlet covers and cutouts on the actual Patagonia Granite slab before approving a backsplash layout and requesting fabrication pricing.",
+  "date": "2026-12-14",
+  "readTime": "2 min",
+  "image": "/assets/images/products/patagonia-granite/patagonia-granite-slab-01-full.webp",
+  "slabLink": {
+    "href": "/slabs/patagonia-granite-slab-01/",
+    "label": "View the numbered PAT-01 slab and mineral detail"
+  },
+  "intro": "A small outlet opening can remove the center of a crystal. The cover plate hides a larger area still. Before approving the backsplash, ask to see both outlines on the proposed stone.",
+  "sections": [
+    {
+      "heading": "Draw the view from the room",
+      "paragraphs": [
+        "Give the workshop a wall elevation with the finished counter line, upper cabinet edges and verified outlet positions. Label the left end as viewed from the kitchen. Use separate outlines for the opening and the cover plate. Include switches grouped under a single plate."
+      ]
+    },
+    {
+      "heading": "Compare two positions on the same slab",
+      "paragraphs": [
+        "Keep the wall openings fixed and slide the panel outline across the numbered slab photo. In one placement a dark band may vanish behind a plate. In another it may frame the cover or stretch across the uninterrupted wall. Review the cuts with the covers drawn in and ask your fabricator to check the proposed openings before approving the layout."
+      ]
+    },
+    {
+      "heading": "Request a cutout schedule with the price",
+      "paragraphs": [
+        "Send the slab reference, wall elevation, outlet schedule and delivery postcode through the inquiry page. Ask which openings are included, which will be finished on site and who verifies the final dimensions. Request separate prices for material, cutouts and exposed edges."
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Which size should I use for the opening?",
+      "a": "Have the project team supply the verified opening dimensions and plate dimensions separately. A photograph of the cover alone cannot define the fabrication cut."
+    }
+  ]
+},
+{
   "slug": "patagonia-granite-sample-approval",
   "title": "What Can a Patagonia Granite Sample Tell You Before You Order?",
   "description": "Specify a Patagonia Granite sample that answers your buying question, trace it to a slab photograph and record what the sample approval covers.",
