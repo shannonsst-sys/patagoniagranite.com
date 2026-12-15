@@ -20,6 +20,45 @@ export type Post = {
 
 export const posts: Post[] = [
 {
+  "slug": "patagonia-granite-console-top",
+  "title": "How to Select a Patagonia Granite Console Table Top",
+  "description": "Choose a narrow console top from a numbered Patagonia Granite slab and specify the exposed edges, base fit and pattern crop for an accurate quote.",
+  "date": "2026-12-15",
+  "readTime": "2 min",
+  "image": "/assets/images/products/patagonia-granite/patagonia-granite-slab-01-full.webp",
+  "slabLink": {
+    "href": "/slabs/patagonia-granite-slab-01/",
+    "label": "See the PAT-01 full slab and detail photograph"
+  },
+  "intro": "A console table in a hallway is often seen first from one end. On a long, shallow top, the strongest crystal can occupy most of that end and leave little pattern visible farther down the hall. Decide where the eye should land before choosing the strip.",
+  "sections": [
+    {
+      "heading": "Trace the visible strip",
+      "paragraphs": [
+        "Draw the finished top and mark the end facing the doorway. If the base has a raised metal lip, draw the opening inside that lip as well. On a scaled photograph of the proposed slab, compare a strip running along a dark band with one crossing it. Look at each crop from the doorway end with the lamp or tray you plan to use marked in place."
+      ]
+    },
+    {
+      "heading": "Check the fit at the back and ends",
+      "paragraphs": [
+        "Ask the furniture maker whether the top drops into a frame or sits on it. For a recessed top, request the actual opening and corner shape after the frame is finished. For a projecting top, mark which edges and underside strips can be seen. Confirm with the fabricator who will approve the fit before cutting."
+      ]
+    },
+    {
+      "heading": "Ask for the piece you intend to receive",
+      "paragraphs": [
+        "Send the base drawing, finished dimensions, desired thickness, corner detail and numbered slab crop through the inquiry page. Request separate figures for the top, exposed-edge finishing and packing. State whether the base is supplied locally so the quote covers the correct scope."
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Can the two short ends have different finishes?",
+      "a": "Specify each end on the plan. A wall-facing end and an end visible from the doorway may need different finishing work."
+    }
+  ]
+},
+{
   "slug": "patagonia-granite-bookmatched-backsplash-outlets",
   "title": "Planning Outlet Cutouts in a Patagonia Granite Backsplash",
   "description": "Map outlet covers and cutouts on the actual Patagonia Granite slab before approving a backsplash layout and requesting fabrication pricing.",
