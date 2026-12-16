@@ -20,6 +20,45 @@ export type Post = {
 
 export const posts: Post[] = [
 {
+  "slug": "patagonia-granite-display-plinth",
+  "title": "How to Specify a Patagonia Granite Display Plinth",
+  "description": "Plan the four visible faces and top of a Patagonia Granite display plinth, compare vein placement and request a quote for the intended construction.",
+  "date": "2026-12-16",
+  "readTime": "2 min",
+  "image": "/assets/images/products/patagonia-granite/patagonia-granite-slab-01-full.webp",
+  "slabLink": {
+    "href": "/slabs/patagonia-granite-slab-01/",
+    "label": "Inspect the PAT-01 slab and its mineral pattern"
+  },
+  "intro": "A display plinth seen from a shop doorway has a clear front. In the middle of a showroom, shoppers can walk around it. That changes how many faces need a coordinated pattern and which corner deserves the best match.",
+  "sections": [
+    {
+      "heading": "Unfold the plinth onto paper",
+      "paragraphs": [
+        "Draw the four side faces in order and label the top separately. Put an arrow on each panel pointing toward the top. Mark the main viewing corner and the footprint of the object on the lid. Fold a paper copy around a box to see which faces meet and how much of the top stays visible."
+      ]
+    },
+    {
+      "heading": "Spend the strongest crystal on a visible face",
+      "paragraphs": [
+        "Ask for the five outlines on a photograph of the numbered slab. Try placing one crystal across the main corner. Then compare a layout that keeps the entire crystal on the front face. Ask for a view of the opposite corner too. A continuous band across the front and side can end abruptly where the last panel meets the first."
+      ]
+    },
+    {
+      "heading": "Clarify what the quoted plinth includes",
+      "paragraphs": [
+        "Send finished dimensions, the panel drawing, edge detail and the display object’s weight and footprint through the inquiry page. Ask the workshop to confirm the proposed support with the display designer. Request separate prices for stone panels, corner work, any internal frame, assembly and packing. Specify whether you expect one assembled unit or labeled panels for local assembly."
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Should a plinth against a wall have a finished back?",
+      "a": "Mark the rear face on the drawing and state whether it will ever be visible if the display moves. Ask the supplier to show the cost of finishing that face separately."
+    }
+  ]
+},
+{
   "slug": "patagonia-granite-console-top",
   "title": "How to Select a Patagonia Granite Console Table Top",
   "description": "Choose a narrow console top from a numbered Patagonia Granite slab and specify the exposed edges, base fit and pattern crop for an accurate quote.",
