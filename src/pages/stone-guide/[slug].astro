@@ -2,6 +2,7 @@
 import BaseLayout from '@components/BaseLayout.astro';
 import InquiryBand from '@components/InquiryBand.astro';
 import { posts } from '@data/posts';
+import { slabs } from '@data/slabs';
 
 export function getStaticPaths(){ return posts.map(post=>({params:{slug:post.slug},props:{post}})); }
 const { post } = Astro.props;
@@ -9,14 +10,25 @@ const articleSchema = {'@context':'https://schema.org','@type':'Article',headlin
 const faqSchema = {'@context':'https://schema.org','@type':'FAQPage',mainEntity:post.faqs.map(item=>({'@type':'Question',name:item.q,acceptedAnswer:{'@type':'Answer',text:item.a}}))};
 const defaultComparison = {title:'Quick comparison',headers:['Decision','What to confirm','Why it matters'],rows:[['Slab face','Exact slab photos and lot','Patagonia does not repeat'],['Thickness','18, 20, 30 mm or custom','Affects weight, edge design and support'],['Finish','Polished, honed or leathered sample','Changes color, reflection and care'],['Layout','Scaled cuts, seams and focal zones','Protects the strongest composition'],['Scope','Slabs only or finished fabrication','Creates a comparable quotation']]};
 const comparison = post.comparison ?? defaultComparison;
+const buyerGuides = new Set(['patagonia-granite-countertops-kitchens', 'patagonia-granite-colors-slab-variations', 'patagonia-granite-slabs-buying-guide']);
+const buyerGuide = buyerGuides.has(post.slug);
+const featuredSlabs = slabs.slice(0, 2);
 ---
 <BaseLayout title={post.title} description={post.description} image={post.image} schema={[articleSchema,faqSchema]}>
   <article>
     <header class="article-hero"><div class="article-title"><p class="eyebrow">Stone guide · {post.readTime}</p><h1>{post.title}</h1><p>{post.description}</p><small>Updated {post.date} · Reviewed by TM Stone sourcing & fabrication team</small></div><img src={post.image} alt={post.title} fetchpriority="high" /></header>
     <div class="prose section">
       <p class="lead">{post.intro}</p>{post.slabLink && <p><a href={post.slabLink.href}>{post.slabLink.label}</a></p>}{post.slug === "patagonia-granite-reception-desk" && <p><a href="/slabs/patagonia-granite-slab-01/">See the numbered PAT-01 slab face</a></p>}
+      {buyerGuide && <aside class="article-cta" aria-label="Compare representative slab faces">
+        <p class="eyebrow">From inspiration to an exact slab</p>
+        <h2>Compare real Patagonia slab faces.</h2>
+        <p>Start with these photographed reference slabs. Ask for current availability, exact dimensions and a straight-on photo before ordering.</p>
+        <div class="reference-slabs">{featuredSlabs.map((slab) => <a href={`/slabs/${slab.slug}/`}><img src={slab.image} alt={`Full face of representative Patagonia Granite slab ${slab.code}`} width="560" height="360" loading="lazy" /><span>{slab.code} · {slab.tone}</span></a>)}</div>
+        <div class="button-row"><a class="button" href="/slabs/">Compare Patagonia Slabs</a><a class="text-link" href="/contact/">Request Current Lot Photos →</a></div>
+      </aside>}
       <div class="article-nav"><strong>In this guide</strong>{post.sections.map((section,index)=><a href={`#section-${index+1}`}>{section.heading}</a>)}</div>
-      {post.sections.map((section,index)=><section id={`section-${index+1}`}><h2>{section.heading}</h2>{section.paragraphs.map((paragraph)=><p>{paragraph}</p>)}{section.table&&<div class="table-wrap"><table class="spec-table"><thead><tr>{section.table.headers.map((header)=><th>{header}</th>)}</tr></thead><tbody>{section.table.rows.map((row)=><tr>{row.map((cell)=><td>{cell}</td>)}</tr>)}</tbody></table></div>}{section.bullets&&<ul>{section.bullets.map((item)=><li>{item}</li>)}</ul>}{section.image&&<figure class="article-image"><img src={section.image.src} alt={section.image.alt} loading="lazy" /><figcaption>{section.image.caption}</figcaption></figure>}{!section.image&&index===0&&<figure class="article-image"><img src="/assets/images/hero/patagonia-granite-texture-close-up-02.webp" alt="Close-up mineral texture of natural Patagonia Granite" loading="lazy" /><figcaption>Patagonia Granite must be evaluated at both slab scale and crystal-detail scale.</figcaption></figure>}{index===1&&<aside class="article-cta"><p class="eyebrow">Current lot check</p><h3>See today's available slabs.</h3><p>Request straight-on slab photos, dimensions, quantity and finish before you approve a project.</p><a class="button" href="/contact/">Request current photos</a></aside>}</section>)}
+      {post.sections.map((section,index)=><section id={`section-${index+1}`}><h2>{section.heading}</h2>{section.paragraphs.map((paragraph)=><p>{paragraph}</p>)}{section.table&&<div class="table-wrap"><table class="spec-table"><thead><tr>{section.table.headers.map((header)=><th>{header}</th>)}</tr></thead><tbody>{section.table.rows.map((row)=><tr>{row.map((cell)=><td>{cell}</td>)}</tr>)}</tbody></table></div>}{section.bullets&&<ul>{section.bullets.map((item)=><li>{item}</li>)}</ul>}{section.image&&<figure class="article-image"><img src={section.image.src} alt={section.image.alt} loading="lazy" /><figcaption>{section.image.caption}</figcaption></figure>}{!section.image&&index===0&&<figure class="article-image"><img src="/assets/images/hero/patagonia-granite-texture-close-up-02.webp" alt="Close-up mineral texture of natural Patagonia Granite" loading="lazy" /><figcaption>Patagonia Granite must be evaluated at both slab scale and crystal-detail scale.</figcaption></figure>}{!buyerGuide&&index===1&&<aside class="article-cta"><p class="eyebrow">Current lot check</p><h3>See today's available slabs.</h3><p>Request straight-on slab photos, dimensions, quantity and finish before you approve a project.</p><a class="button" href="/contact/">Request current photos</a></aside>}</section>)}
+      {post.slug === 'patagonia-granite-countertops-kitchens' && <figure class="article-image"><img src="/assets/images/guides/patagonia-island-crystal-layout-illustration.webp" alt="Concept illustration of focal crystal placement on a Patagonia Granite kitchen island" width="1536" height="1024" loading="lazy" /><figcaption>AI-generated application illustration, not a stock slab photo or a cutting template. Approve the layout on a photograph of your selected slab.</figcaption></figure>}
       <h2>{comparison.title}</h2>
       <div class="table-wrap"><table class="spec-table"><thead><tr>{comparison.headers.map((header)=><th>{header}</th>)}</tr></thead><tbody>{comparison.rows.map((row)=><tr>{row.map((cell)=><td>{cell}</td>)}</tr>)}</tbody></table></div>
       <h2>Frequently asked questions</h2>
@@ -27,5 +39,6 @@ const comparison = post.comparison ?? defaultComparison;
   <InquiryBand title="Turn the guide into a project-ready slab selection" />
 </BaseLayout>
 <style>
+  .reference-slabs{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin:1.2rem 0}.reference-slabs a{display:grid;gap:.35rem;font-weight:600}.reference-slabs img{width:100%;height:auto;aspect-ratio:14/9;object-fit:contain;background:#f8f6f2}.article-cta .button-row{margin-top:1rem}.article-cta h2{font-size:clamp(1.7rem,4vw,2.65rem)}@media(max-width:510px){.article-cta{padding:1.1rem}.reference-slabs{grid-template-columns:1fr}.article-cta .button{justify-content:center;width:100%}}
   .article-hero{display:grid;grid-template-columns:1fr 1fr;min-height:75vh;background:#ded7cb}.article-title{padding:clamp(4rem,8vw,9rem) 5vw;display:flex;flex-direction:column;justify-content:center}.article-title h1{font-size:clamp(3rem,6vw,6.5rem)}.article-title>p:not(.eyebrow){color:var(--muted);font-size:1.05rem;max-width:620px;margin:1.5rem 0}.article-title small{color:var(--muted)}.article-hero>img{width:100%;height:100%;object-fit:cover;max-height:850px}.article-nav{display:grid;gap:.7rem;margin:3rem 0;padding:2rem;border:1px solid var(--line);background:white}.article-nav a{color:var(--muted);text-decoration:underline;text-underline-offset:.25rem}.article-cta{margin:3rem 0;padding:2.5rem;background:#e3d9cc}.article-cta p{max-width:550px}.source-note{margin-top:4rem;padding-top:1.5rem;border-top:1px solid var(--line);font-size:.82rem}.table-wrap{overflow:auto}.prose .spec-table{min-width:700px}@media(max-width:900px){.article-hero{grid-template-columns:1fr}.article-hero>img{height:55vh}.article-title{order:2}}
 </style>

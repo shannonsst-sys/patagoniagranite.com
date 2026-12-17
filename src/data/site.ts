@@ -14,6 +14,7 @@ export const site = {
 
 export const navigation = [
   { href: '/slabs/', label: 'Slabs' },
+  { href: '/dining-tables/', label: 'Dining Tables' },
   { href: '/natural-stone/', label: 'Material' },
   { href: '/applications/', label: 'Applications' },
   { href: '/factory/', label: 'Factory' },

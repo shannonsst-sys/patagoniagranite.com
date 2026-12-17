@@ -16,10 +16,10 @@ const featuredPosts = [
     <img src="/assets/images/hero/patagonia-granite-homepage-hero-feature-wall-01-site.webp" alt="Backlit Patagonia Granite feature wall in a contemporary interior" fetchpriority="high" />
     <div class="home-hero-overlay"></div>
     <div class="home-hero-content">
-      <p class="eyebrow">Brazilian natural stone · selected by slab</p>
-      <h1>Stone with<br /><em>no repetition.</em></h1>
-      <p>Select the exact Patagonia Granite slab that will define your island, feature wall, table or signature interior.</p>
-      <div class="button-row"><a class="button light" href="/slabs/">Explore current slabs</a><a class="text-link light-link" href="/contact/">Discuss your project →</a></div>
+      <p class="eyebrow">Brazilian Patagonia Granite · Slabs and finished furniture</p>
+      <h1>Patagonia Granite.<br /><em>From slab to table.</em></h1>
+      <p>Choose a numbered natural slab for your project, or request a complete dining table with a metal base. Approve the actual stone before fabrication.</p>
+      <div class="button-row"><a class="button light" href="/slabs/">Compare Patagonia Slabs</a><a class="button hero-outline" href="/dining-tables/">Explore Dining Tables</a></div>
     </div>
     <p class="hero-note">Actual Patagonia Granite application · final character varies by slab</p>
   </section>
@@ -46,9 +46,20 @@ const featuredPosts = [
     </div>
   </section>
 
+  <section class="section container split finished-table">
+    <a class="split-media" href="/dining-tables/"><img src="/assets/images/dining/oval-bronze.webp" alt="AI design concept of a finished oval Patagonia Granite dining table with a metal base" width="1200" height="800" loading="lazy" /></a>
+    <div class="split-copy">
+      <p class="eyebrow">Buy the finished piece</p>
+      <h2>A stone table, not just a slab.</h2>
+      <p>Explore three made-to-order dining table concepts with natural Patagonia Granite tops and metal bases. Choose a shape and request a quote for the complete table.</p>
+      <div class="button-row"><a class="button" href="/dining-tables/">Explore finished dining tables</a></div>
+      <p class="table-note">AI design concept shown. Final slab and configuration are approved before fabrication.</p>
+    </div>
+  </section>
+
   <section class="section slab-showcase">
     <div class="container">
-      <SectionHeading eyebrow="Current slab selection" title="Choose the landscape." copy="Representative current and recent lots. Ask for today's available slabs, dimensions and quantities before ordering." />
+      <SectionHeading eyebrow="Current slab selection" title="Choose the landscape." copy="Compare numbered, photographed slab faces. Ask us to confirm today’s available lots, exact dimensions and quantities." />
       <div class="slab-strip">
         {slabs.slice(0, 5).map((slab) => <a class="slab-tile" href={`/slabs/${slab.slug}/`}><img src={slab.image} alt={`Full natural Patagonia Granite ${slab.code} slab`} loading="lazy" /><span>{slab.code}<small>{slab.tone}</small></span></a>)}
       </div>
@@ -83,7 +94,9 @@ const featuredPosts = [
 </BaseLayout>
 
 <style>
-  .home-hero { height: calc(100vh - 118px); min-height: 700px; position: relative; display: flex; align-items: end; color: white; overflow: hidden; background: #171714; }
+  .finished-table .split-media img{height:auto;aspect-ratio:3/2;object-fit:cover}.table-note{font-size:.78rem;color:var(--muted);margin-top:1rem}
+  .hero-outline{background:rgba(20,17,14,.72);color:#fff;border:1px solid rgba(255,255,255,.7)}.hero-outline:hover{background:#fff;color:#24201c}
+  .home-hero { height: min(78vh, 760px); min-height: 560px; position: relative; display: flex; align-items: end; color: white; overflow: hidden; background: #171714; }
   .home-hero > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
   .home-hero-overlay { position: absolute; inset: 0; background: linear-gradient(90deg,rgba(10,10,9,.77),rgba(10,10,9,.08) 72%),linear-gradient(0deg,rgba(10,10,9,.6),transparent 55%); }
   .home-hero-content { position: relative; z-index: 2; width: min(1380px,92vw); margin: 0 auto; padding-bottom: clamp(5rem,9vw,9rem); }

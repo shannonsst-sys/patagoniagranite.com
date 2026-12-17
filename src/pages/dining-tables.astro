@@ -1,0 +1,38 @@
+---
+import BaseLayout from '@components/BaseLayout.astro';
+import { diningTables } from '@data/dining-tables';
+const hero = diningTables[1];
+---
+<BaseLayout title="Patagonia Granite Dining Tables with Metal Bases" description="Explore made-to-order Patagonia Granite dining tables, with a natural stone top and a metal base. Request a quote for a complete rectangular, oval or round table." image={hero.image}>
+  <header class="dining-hero container">
+    <div>
+      <p class="eyebrow">Finished furniture · Made to order</p>
+      <h1>Patagonia Granite<br/>dining tables.</h1>
+      <p>Order a complete table, not just a slab. Choose your shape and metal base, then approve the actual stone face before fabrication.</p>
+      <div class="button-row"><a class="button" href="#table-styles">Explore the three designs</a><a class="text-link" href="/contact/?table=oval-bronze#quote-form">Request a table quote →</a></div>
+    </div>
+    <figure><img src={hero.image} alt={hero.alt} width="1200" height="800" fetchpriority="high" /><figcaption>AI-generated design concept · actual stone and finish vary.</figcaption></figure>
+  </header>
+  <section class="table-options section container" id="table-styles">
+    <p class="eyebrow">Three shapes · One complete table</p>
+    <h2>Choose your design.</h2>
+    <div class="table-grid">
+      {diningTables.map((table) => <article class="table-card">
+        <img src={table.image} alt={table.alt} width="1200" height="800" loading="lazy" />
+        <div class="table-copy"><p class="eyebrow">{table.id} · Design concept</p><h3>{table.title}</h3><p class="base">{table.base}</p><p>{table.copy}</p><a class="button" href={`/contact/?table=${table.slug}#quote-form`}>Quote this table</a></div>
+      </article>)}
+    </div>
+    <p class="concept">Renderings are AI-generated examples, not actual stock or promised configurations. We confirm the slab, structural details, dimensions, base finish, packing, delivery and price before order approval.</p>
+  </section>
+  <section class="dining-how section container">
+    <p class="eyebrow">From concept to quote</p>
+    <h2>Tell us what will fit.</h2>
+    <p>Send the style, your preferred length and width or number of seats, and your delivery city and postcode. If you already have a room plan or a slab reference, add it to the message.</p>
+    <div class="button-row"><a class="button" href="#table-styles">Select a design</a><a class="text-link" href="/slabs/">Prefer to buy the slab only? →</a></div>
+  </section>
+</BaseLayout>
+<style>
+  .dining-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);align-items:center;gap:clamp(1.3rem,5vw,5rem);padding-block:clamp(2rem,7vw,6rem)}.dining-hero h1{font-size:clamp(2.8rem,6vw,6rem);line-height:1.01;letter-spacing:-.055em}.dining-hero p:not(.eyebrow){color:var(--muted);margin:1.1rem 0 1.6rem;max-width:40ch}.dining-hero figure{margin:0}.dining-hero img,.table-card img{aspect-ratio:3/2;width:100%;height:auto;object-fit:cover;display:block;background:#e6ddd2}.dining-hero figcaption,.concept{font-size:.8rem;color:var(--muted);margin-top:.7rem}.table-options h2,.dining-how h2{margin-bottom:1.15rem}.table-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}.table-card{background:#fff;border:1px solid var(--line);display:flex;flex-direction:column}.table-copy{padding:1.25rem;flex:1;display:flex;flex-direction:column;align-items:flex-start}.table-copy h3{font-size:clamp(1.35rem,2.5vw,2.25rem)}.table-copy p:not(.eyebrow){margin:.65rem 0;color:var(--muted)}.table-copy .base{font-weight:650}.table-copy .button{margin-top:auto}.dining-how p:not(.eyebrow){max-width:65ch;margin:.7rem 0 1.4rem}
+  @media(max-width:960px){.dining-hero{grid-template-columns:1fr}.table-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media(max-width:600px){.table-grid{grid-template-columns:1fr}.table-copy .button{width:100%;justify-content:center}.dining-hero .button-row{gap:.6rem}}
+</style>
