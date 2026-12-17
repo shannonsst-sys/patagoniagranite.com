@@ -6,7 +6,7 @@ import { slabs } from '@data/slabs';
 <BaseLayout title="Request Patagonia Granite Slabs & Quote" description="Contact TM Stone for current Patagonia Granite slab photos, available sizes, thickness, finish, cut-to-size fabrication and project quotation.">
   <section class="page-hero"><img src="/assets/images/hero/patagonia-granite-homepage-hero-living-room-01.webp" alt="Patagonia Granite feature wall in luxury interior" /><div class="page-hero-content"><div><p class="eyebrow">Project inquiry</p><h1>Start with the exact slab.</h1><p>Tell us the application, thickness, finish, quantity, destination and timing. Add drawings or preferred slab references when available.</p></div></div></section>
   <section class="section container contact-grid">
-    <div><p class="eyebrow">TM Stone</p><h2>Clear details create a useful quote.</h2><p>For the fastest reply, include the material or slab reference, net quantity, finished dimensions or drawings, surface finish, edge details, destination port and required date.</p><div class="contact-details"><div><small>WhatsApp / Phone</small><a id="quote-whatsapp" data-whatsapp={site.whatsapp} href={`https://wa.me/${site.whatsapp}`}>{site.phoneDisplay}</a></div><div><small>Email</small><a href={`mailto:${site.email}`}>{site.email}</a></div><div><small>Factory & showroom</small><p>{site.address}</p></div><div><small>Typical scope</small><p>Slabs · cut-to-size · countertops · walls · stairs · custom fabrication</p></div></div></div>
+    <div><p class="eyebrow">TM Stone</p><h2>Clear details create a useful quote.</h2><p>For an initial quote, send approximate dimensions and your destination. We can price custom kitchen islands (stone tops), cut-to-size kitchen countertops and low upstands (short backsplash strips) separately. Specify a full-height backsplash separately if needed. Final stone pricing depends on drawings, slab selection and delivery address. Cabinetry and on-site installation are outside this quote.</p><div class="contact-details"><div><small>WhatsApp / Phone</small><a id="quote-whatsapp" data-whatsapp={site.whatsapp} href={`https://wa.me/${site.whatsapp}`}>{site.phoneDisplay}</a></div><div><small>Email</small><a href={`mailto:${site.email}`}>{site.email}</a></div><div><small>Factory & showroom</small><p>{site.address}</p></div><div><small>Typical scope</small><p>Slabs · cut-to-size · countertops · walls · stairs · custom fabrication</p></div></div></div>
     <form id="quote-form" class="inquiry-form" action={site.formEndpoint} method="POST">
       <input type="hidden" name="_subject" value="Patagonia Granite website inquiry" />
       <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" class="honeypot" aria-hidden="true" />
@@ -34,7 +34,9 @@ import { slabs } from '@data/slabs';
 
 <script>
   import { initSlabInquiry } from '../data/slab-inquiry';
+  import { initStudioInquiry } from '../data/slab-studio';
   import { initDiningInquiry } from '../data/dining-tables';
   initSlabInquiry();
   initDiningInquiry();
+  initStudioInquiry();
 </script>

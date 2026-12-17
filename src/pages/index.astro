@@ -1,7 +1,9 @@
 ---
+import PhotoTable from '../components/PhotoTable.astro';
 import BaseLayout from '@components/BaseLayout.astro';
 import SectionHeading from '@components/SectionHeading.astro';
 import InquiryBand from '@components/InquiryBand.astro';
+import { site } from '@data/site';
 import { slabs } from '@data/slabs';
 import { applications } from '@data/galleries';
 import { posts } from '@data/posts';
@@ -21,7 +23,20 @@ const featuredPosts = [
       <p>Choose a numbered natural slab for your project, or request a complete dining table with a metal base. Approve the actual stone before fabrication.</p>
       <div class="button-row"><a class="button light" href="/slabs/">Compare Patagonia Slabs</a><a class="button hero-outline" href="/dining-tables/">Explore Dining Tables</a></div>
     </div>
-    <p class="hero-note">Actual Patagonia Granite application · final character varies by slab</p>
+    <p class="hero-note">Design inspiration · final character varies by slab</p>
+  </section>
+
+  <section class="section slab-showcase">
+    <div class="container">
+      <SectionHeading eyebrow="Photographed slab faces" title="Preview a numbered slab." copy="Select a face to try your dimensions. Availability of the actual slab must be reconfirmed." />
+      <div class="slab-strip">
+        {slabs.slice(0, 3).map((slab) => <a class="slab-tile" href={`/slab-visualizer/?slab=${slab.code}`}><img src={slab.image} alt={`Full natural Patagonia Granite ${slab.code} slab`} loading="lazy" /><span>{slab.code}<small>{slab.tone}</small></span></a>)}
+      </div>
+      <div class="button-row">
+        <a class="button ghost" href="/slabs/">View all slabs</a>
+        <a class="text-link" href={`https://wa.me/${site.whatsapp}?text=${encodeURIComponent('Please share current Patagonia Granite slab photos, available sizes and quantities.')}`}>Ask for current photos on WhatsApp →</a>
+      </div>
+    </div>
   </section>
 
   <div class="stats container">
@@ -47,30 +62,32 @@ const featuredPosts = [
   </section>
 
   <section class="section container split finished-table">
-    <a class="split-media" href="/dining-tables/"><img src="/assets/images/dining/oval-bronze.webp" alt="AI design concept of a finished oval Patagonia Granite dining table with a metal base" width="1200" height="800" loading="lazy" /></a>
+    <a class="split-media" href="/dining-tables/"><PhotoTable id="featured" mode="oval"/></a>
     <div class="split-copy">
       <p class="eyebrow">Buy the finished piece</p>
       <h2>A stone table, not just a slab.</h2>
       <p>Explore three made-to-order dining table concepts with natural Patagonia Granite tops and metal bases. Choose a shape and request a quote for the complete table.</p>
-      <div class="button-row"><a class="button" href="/dining-tables/">Explore finished dining tables</a></div>
-      <p class="table-note">AI design concept shown. Final slab and configuration are approved before fabrication.</p>
+      <div class="button-row"><a class="button" href="/dining-tables/">Explore finished dining tables</a><a class="text-link" href="/slab-visualizer/?slab=PAT-02&mode=oval&base=bronze">Customize PAT-02 →</a></div>
+      <p class="table-note">PAT-02 photo concept. Availability of the actual slab must be reconfirmed. Final slab and configuration are approved before fabrication.</p>
     </div>
   </section>
 
-  <section class="section slab-showcase">
-    <div class="container">
-      <SectionHeading eyebrow="Current slab selection" title="Choose the landscape." copy="Compare numbered, photographed slab faces. Ask us to confirm today’s available lots, exact dimensions and quantities." />
-      <div class="slab-strip">
-        {slabs.slice(0, 5).map((slab) => <a class="slab-tile" href={`/slabs/${slab.slug}/`}><img src={slab.image} alt={`Full natural Patagonia Granite ${slab.code} slab`} loading="lazy" /><span>{slab.code}<small>{slab.tone}</small></span></a>)}
-      </div>
-      <a class="button ghost" href="/slabs/">View all slabs</a>
+  <section class="section container kitchen-pieces">
+    <SectionHeading eyebrow="Finished pieces · Cut to size" title="Stonework for your kitchen." copy="We fabricate Patagonia Granite to your dimensions and drawings. Choose a stone component to preview." />
+    <div class="kitchen-links">
+      <a href="/slab-visualizer/?mode=island">Custom kitchen islands <span>Preview the stone island top →</span></a>
+      <a href="/slab-visualizer/?mode=counter">Cut-to-size kitchen countertops <span>Plan a straight countertop →</span></a>
+      <a href="/slab-visualizer/?mode=upstand">Low upstands (short backsplash strips) <span>Try a low strip along the back edge →</span></a>
     </div>
+    <p>For a taller wall panel, use the <a class="text-link" href="/slab-visualizer/?mode=splash">full-height backsplash preview</a>. Kitchen pricing covers fabricated stone only. Cabinets and on-site installation are outside this quote.</p>
+    <p>Start with approximate dimensions and a destination. We can quote each piece separately and confirm final pricing against your drawings, selected slab and delivery address.</p>
+    <a class="button" href="/contact/#quote-form">Request itemized pricing</a>
   </section>
 
   <section class="section container">
-    <SectionHeading eyebrow="Made for singular spaces" title="From slab to statement." copy="A strong slab is only the beginning. The final result depends on selection, layout, edge design and fabrication." />
+    <SectionHeading eyebrow="Application concepts" title="From slab to statement." copy="A strong slab is only the beginning. The final result depends on selection, layout, edge design and fabrication." />
     <div class="card-grid">
-      {applications.slice(0, 3).map((item) => <a class="visual-card" href="/applications/"><div class="media"><img src={item.image} alt={`${item.title} made with Patagonia Granite`} loading="lazy" /></div><div class="body"><h3>{item.title}</h3><p>{item.description}</p></div></a>)}
+      {applications.slice(0, 3).map((item) => <a class="visual-card" href="/applications/"><div class="media"><img src={item.image} alt={`${item.title} concept in Patagonia Granite`} loading="lazy" /></div><div class="body"><h3>{item.title}</h3><p>{item.description}</p></div></a>)}
     </div>
   </section>
 
@@ -90,10 +107,15 @@ const featuredPosts = [
       {featuredPosts.map((post) => <a class="visual-card" href={`/stone-guide/${post.slug}/`}><div class="media"><img src={post.image} alt={post.title} loading="lazy" /></div><div class="body"><p class="eyebrow">{post.readTime}</p><h3>{post.title}</h3><p>{post.description}</p></div></a>)}
     </div>
   </section>
-  <InquiryBand />
+  <InquiryBand copy="For current photos and sizes, just ask on WhatsApp. For a project quote, include the slab number, dimensions, finish, quantity and delivery location." />
 </BaseLayout>
 
 <style>
+  .kitchen-links{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:1rem}
+  .kitchen-links a{padding:1.4rem;background:#eae4da;font:1.55rem/1.2 var(--serif)}
+  .kitchen-links a:hover{background:#ded8cd}
+  .kitchen-links span{display:block;font:.85rem/1.5 var(--sans);margin-top:.9rem}
+  .kitchen-pieces>p{max-width:76ch;margin:1.2rem 0;color:var(--muted)}
   .finished-table .split-media img{height:auto;aspect-ratio:3/2;object-fit:cover}.table-note{font-size:.78rem;color:var(--muted);margin-top:1rem}
   .hero-outline{background:rgba(20,17,14,.72);color:#fff;border:1px solid rgba(255,255,255,.7)}.hero-outline:hover{background:#fff;color:#24201c}
   .home-hero { height: min(78vh, 760px); min-height: 560px; position: relative; display: flex; align-items: end; color: white; overflow: hidden; background: #171714; }
@@ -109,10 +131,10 @@ const featuredPosts = [
   .number-list span { color: var(--bronze); font-size: .74rem; }
   .number-list strong { font-family: var(--serif); font-size: 1.18rem; }
   .number-list p { margin: .3rem 0 0; font-size: .88rem; }
-  .slab-showcase { background: #ded8cd; }
-  .slab-strip { display: grid; grid-template-columns: repeat(5,1fr); gap: .6rem; margin-bottom: 2rem; }
+  .slab-showcase { padding-block:clamp(2rem,4vw,4rem); background: #ded8cd; }
+  .slab-strip { display: grid; grid-template-columns: repeat(3,1fr); gap: .6rem; margin-bottom: 2rem; }
   .slab-tile { background: #141413; overflow: hidden; }
-  .slab-tile img { width: 100%; aspect-ratio: 16/9; object-fit: cover; transition: .5s; }
+  .slab-tile img { width: 100%; height:auto; object-fit:contain; transition: .5s; }
   .slab-tile:hover img { transform: scale(1.02); }
   .slab-tile > span { display: block; color: white; padding: 1rem; font-family: var(--serif); }
   .slab-tile small { display: block; color: #908d86; font-family: var(--sans); margin-top: .3rem; }
