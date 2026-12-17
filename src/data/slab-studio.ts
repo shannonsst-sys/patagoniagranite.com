@@ -11,6 +11,13 @@ export const studioModes = {
 } as const;
 export const isMode = (key: string): key is Mode =>
   Object.hasOwn(studioModes, key);
+export const tabletopCorners = {
+  square: { radius: 0, label: "square corners" },
+  soft: { radius: 20, label: "soft corners (20 mm example radius)" },
+  round: { radius: 60, label: "more rounded corners (60 mm example radius)" },
+} as const;
+export const isCorner = (key:string): key is keyof typeof tabletopCorners =>
+  Object.hasOwn(tabletopCorners, key);
 export const isEllipse = (mode: Mode) => mode === "oval" || mode === "round";
 export const extent = (
   width: number,
@@ -120,7 +127,9 @@ export function initStudioInquiry(doc = document, search = location.search) {
     base && ["table", "oval", "round"].includes(mode)
       ? ` with ${base} base`
       : "";
-  const label = `${studioModes[mode].label}${option} — ${code} · ${w} × ${h} mm`;
+  const cornerKey = p.get("corner") ?? "";
+  const corner = mode === "table" && isCorner(cornerKey) ? `, ${tabletopCorners[cornerKey].label}` : "";
+  const label = `${studioModes[mode].label}${option}${corner} — ${code} · ${w} × ${h} mm`;
   const msg = `Please quote ${label}.${option ? "" : " Itemized stone fabrication only."}\nReference visualization: ${a}° rotation; X ${x}%, Y ${y}% of available travel from top left; modeled usable face ${sw} × ${sh} mm (to verify).\nDelivery city and postcode:\nQuantity:\nOther requirements:`;
   const box = doc.querySelector<HTMLTextAreaElement>("#message"),
     tag = doc.querySelector<HTMLElement>("#selected-table"),

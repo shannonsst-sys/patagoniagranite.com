@@ -1,5 +1,5 @@
 ---
-import PhotoTable from '../components/PhotoTable.astro';
+import { diningTables } from '@data/dining-tables';
 import BaseLayout from '@components/BaseLayout.astro';
 import SectionHeading from '@components/SectionHeading.astro';
 import InquiryBand from '@components/InquiryBand.astro';
@@ -62,13 +62,13 @@ const featuredPosts = [
   </section>
 
   <section class="section container split finished-table">
-    <a class="split-media" href="/dining-tables/"><PhotoTable id="featured" mode="oval"/></a>
+    <a class="split-media" href="/dining-tables/"><img src={diningTables[1].scene} alt="Oval stone dining table with a natural eased edge and twin champagne bronze metal bases" width="1350" height="900" loading="lazy" /></a>
     <div class="split-copy">
       <p class="eyebrow">Buy the finished piece</p>
       <h2>A stone table, not just a slab.</h2>
       <p>Explore three made-to-order dining table concepts with natural Patagonia Granite tops and metal bases. Choose a shape and request a quote for the complete table.</p>
       <div class="button-row"><a class="button" href="/dining-tables/">Explore finished dining tables</a><a class="text-link" href="/slab-visualizer/?slab=PAT-02&mode=oval&base=bronze">Customize PAT-02 →</a></div>
-      <p class="table-note">PAT-02 photo concept. Availability of the actual slab must be reconfirmed. Final slab and configuration are approved before fabrication.</p>
+      <p class="table-note">AI-assisted furniture illustration based on PAT-02. Use the slab preview for the original texture and confirm the actual slab before fabrication.</p>
     </div>
   </section>
 

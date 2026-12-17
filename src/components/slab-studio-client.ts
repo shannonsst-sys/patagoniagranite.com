@@ -1,5 +1,7 @@
 import {
   cropFor,
+  isCorner,
+  tabletopCorners,
   isEllipse,
   isMode,
   placement,
@@ -24,7 +26,8 @@ export function initStudio() {
   const state = el<HTMLElement>("studio-status");
   const slab = select("slab-code"),
     modeEl = select("studio-mode"),
-    base = select("base-style");
+    base = select("base-style"),
+    corners = select("corner-style");
   const tx = document.createElement("canvas"),
     tc = tx.getContext("2d");
   if (!tc) return;
@@ -52,6 +55,7 @@ export function initStudio() {
       mode === "round" ? "Diameter" : "Piece length";
     input("piece-h").hidden = mode === "round";
     el("width-label").hidden = mode === "round";
+    el("corner-label").hidden = mode !== "table";
     el("base-label").hidden = !["table", "round", "oval"].includes(mode);
   }
   const setButtons = (valid: boolean) => {
@@ -67,10 +71,12 @@ export function initStudio() {
     w: number,
     h: number,
     ellipse: boolean,
+    radius = 0,
   ) {
     ctx.beginPath();
     if (ellipse)
       ctx.ellipse(x + w / 2, y + h / 2, w / 2, h / 2, 0, 0, Math.PI * 2);
+    else if (radius > 0 && typeof ctx.roundRect === "function") ctx.roundRect(x, y, w, h, Math.min(radius, w / 2, h / 2));
     else ctx.rect(x, y, w, h);
   }
   function roundRect(
@@ -118,7 +124,7 @@ export function initStudio() {
     brushed: ["#62696b", "#a8b1b3"],
     cross: ["#231f1b", "#534c46"],
   };
-  function renderScene(w: number, h: number, ellipse: boolean) {
+  function renderScene(w: number, h: number, ellipse: boolean, radius: number) {
     wall();
     const isTable = ["table", "oval", "round"].includes(mode);
     const upright = mode === "splash" || mode === "upstand";
@@ -133,7 +139,9 @@ export function initStudio() {
         : Math.max(161, 373 - depth * H * 0.5);
     const b = y + H * depth;
     const yFloor = isTable ? 567 : 581;
-    sc!.fillStyle = "rgba(62,45,31,.15)";
+    sc!.save();
+    sc!.filter = "blur(11px)";
+    sc!.fillStyle = "rgba(62,45,31,.21)";
     sc!.beginPath();
     sc!.ellipse(
       605,
@@ -145,6 +153,7 @@ export function initStudio() {
       Math.PI * 2,
     );
     sc!.fill();
+    sc!.restore();
     const [dark, light] = colors[base.value] ?? colors.black;
     const gradient = sc!.createLinearGradient(x, b, x + W, b + 110);
     gradient.addColorStop(0, dark);
@@ -152,6 +161,21 @@ export function initStudio() {
     gradient.addColorStop(1, dark);
     const legBaseX = 600 - W / 2;
     const joint = ellipse ? y + H * depth * 0.5 : b;
+    const metalBar = (x1:number,y1:number,x2:number,y2:number, width:number) => {
+      if (!sc) return;
+      sc.save();
+      sc.lineCap = "butt";
+      sc.lineWidth = width + 5;
+      sc.strokeStyle = dark;
+      sc.beginPath();sc.moveTo(x1+2,y1+2);sc.lineTo(x2+2,y2+2);sc.stroke();
+      sc.lineWidth = width;
+      sc.strokeStyle = gradient;
+      sc.beginPath();sc.moveTo(x1,y1);sc.lineTo(x2,y2);sc.stroke();
+      sc.lineWidth = 1.5;
+      sc.strokeStyle = "rgba(255,255,255,.22)";
+      sc.beginPath();sc.moveTo(x1-3,y1);sc.lineTo(x2-3,y2);sc.stroke();
+      sc.restore();
+    };
     if (mode === "island" || mode === "counter" || upright) {
       const cabW = upright ? Math.min(750, Math.max(270, W)) : W * 0.94,
         cabX = 600 - cabW / 2,
@@ -191,29 +215,18 @@ export function initStudio() {
       sc!.fillStyle = gradient;
       sc!.fill();
     } else if (base.value === "black") {
-      sc!.strokeStyle = gradient;
-      sc!.lineWidth = 18;
-      for (const side of [0.22, 0.78]) {
-        const p = legBaseX + W * side,
-          dx = Math.min(W * 0.12, H * 0.29);
-        sc!.beginPath();
-        sc!.moveTo(p - dx, joint - 8);
-        sc!.lineTo(p - dx, yFloor);
-        sc!.lineTo(p + dx, yFloor - H * 0.17);
-        sc!.lineTo(p + dx, y + H * depth * 0.46);
-        sc!.stroke();
+      for (const side of [0.23, 0.77]) {
+        const p = legBaseX + W * side, dx = Math.min(W * 0.10, H * 0.22);
+        const front=p-dx, rear=p+dx, rearFloor=yFloor-H*0.16;
+        metalBar(rear,y+H*depth*0.42,rear,rearFloor,15);
+        metalBar(rear,rearFloor,front,yFloor,15);
+        metalBar(front,joint-9,front,yFloor,15);
       }
     } else if (base.value === "cross") {
-      sc!.strokeStyle = gradient;
-      sc!.lineWidth = 21;
-      for (const side of [0.18, 0.73]) {
-        const p = legBaseX + W * side;
-        sc!.beginPath();
-        sc!.moveTo(p, joint);
-        sc!.lineTo(p + W * 0.14, yFloor);
-        sc!.moveTo(p + W * 0.14, joint);
-        sc!.lineTo(p, yFloor);
-        sc!.stroke();
+      for (const side of [0.18, 0.70]) {
+        const p = legBaseX + W * side, spread = W * 0.15;
+        metalBar(p,joint-5,p+spread,yFloor-4,16);
+        metalBar(p+spread,joint-5,p,yFloor,16);
       }
     } else {
       for (const side of [0.16, 0.7]) {
@@ -233,18 +246,24 @@ export function initStudio() {
     sc!.save();
     sc!.transform(1, 0, shear, depth, x, y);
     if (!upright) {
-      shape(sc!, 0, 14, W, H, ellipse);
-      sc!.fillStyle = "#514538";
-      sc!.fill();
+      // Extrude vertically in screen space rather than offsetting a duplicate top along the tabletop.
+      const thickness = Math.min(10,Math.max(5,19*scale));
+      const edgeShift = thickness / depth;
+      shape(sc!, -shear*edgeShift, edgeShift, W, H, ellipse, radius*scale);
+      sc!.save();sc!.clip();
+      sc!.drawImage(tx,-shear*edgeShift,edgeShift,W,H);
+      sc!.fillStyle="rgba(35,25,17,.40)";
+      sc!.fillRect(-shear*edgeShift,edgeShift,W,H);
+      sc!.restore();
     }
-    shape(sc!, 0, 0, W, H, ellipse);
+    shape(sc!, 0, 0, W, H, ellipse, radius * W / w);
     sc!.save();
     sc!.clip();
     sc!.drawImage(tx, 0, 0, W, H);
     sc!.restore();
-    shape(sc!, 0, 0, W, H, ellipse);
-    sc!.strokeStyle = "rgba(66,51,35,.6)";
-    sc!.lineWidth = 2;
+    shape(sc!, 0, 0, W, H, ellipse, radius * W / w);
+    sc!.strokeStyle = "rgba(52,42,31,.45)";
+    sc!.lineWidth = 1.25;
     sc!.stroke();
     sc!.restore();
     sc!.fillStyle = "#31241c";
@@ -301,7 +320,9 @@ export function initStudio() {
     lc!.save();
     lc!.translate(left + pos.x * f, top + pos.y * f);
     lc!.rotate((a * Math.PI) / 180);
-    shape(lc!, (-w * f) / 2, (-h * f) / 2, w * f, h * f, ellipse);
+    const corner = corners.value;
+    const radius = mode === "table" && isCorner(corner) ? tabletopCorners[corner].radius : 0;
+    shape(lc!, (-w * f) / 2, (-h * f) / 2, w * f, h * f, ellipse, radius * f);
     lc!.strokeStyle = "#21170e";
     lc!.lineWidth = 7;
     lc!.stroke();
@@ -330,7 +351,7 @@ export function initStudio() {
     tc!.rotate((-a * Math.PI) / 180);
     tc!.translate(-pos.x, -pos.y);
     tc!.drawImage(photo, sx, sy, sourceW, sourceH, 0, 0, sw, sh);
-    renderScene(w, h, ellipse);
+    renderScene(w, h, ellipse, radius);
     state.textContent = `${slab.value} · ${w} × ${h} mm · ${a}° · Design preview`;
     quote.href =
       "/contact/?" +
@@ -345,6 +366,7 @@ export function initStudio() {
         sw: String(sw),
         sh: String(sh),
         base: el("base-label").hidden ? "" : base.value,
+        corner: mode === "table" && isCorner(corner) ? corner : "",
       }) +
       "#quote-form";
     setButtons(true);
@@ -355,6 +377,11 @@ export function initStudio() {
     photo = null;
     render();
     if (!src) return;
+    const sourceLink = el<HTMLAnchorElement>("original-slab-photo");
+    if (sourceLink) {
+      sourceLink.href = src;
+      sourceLink.textContent = "Open the original " + slab.value + " photo ↗";
+    }
     const im = new Image();
     im.onload = () => {
       if (t !== token) return;
@@ -412,6 +439,7 @@ export function initStudio() {
     render();
   });
   base.addEventListener("change", render);
+  corners.addEventListener("change", render);
   for (const id of [
     "slab-w",
     "slab-h",

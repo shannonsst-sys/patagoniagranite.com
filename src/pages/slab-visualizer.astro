@@ -75,6 +75,14 @@ import { studioModes } from "@data/slab-studio";
             <option value="brushed">Brushed stainless steel</option>
           </select>
         </label>
+        <label id="corner-label">
+          Tabletop corners
+          <select id="corner-style">
+            <option value="square">Square corners</option>
+            <option value="soft" selected>Soft corners · 20 mm example radius</option>
+            <option value="round">More rounded corners · 60 mm example radius</option>
+          </select>
+        </label>
         <details class="calibration">
           <summary>Usable slab size · example / edit</summary>
           <p>
@@ -171,12 +179,13 @@ import { studioModes } from "@data/slab-studio";
           <figcaption>
             Move with the two placement sliders, or tap/drag on the stone.
             Background and supports are excluded.
+            <a id="original-slab-photo" href={slabs[0].image} target="_blank" rel="noopener" class="text-link">Open the original slab photo ↗</a>
           </figcaption>
         </figure>
         <figure>
           <div class="figure-top">
             <h2>03 · See it in use</h2>
-            <span>Live concept</span>
+            <span>Texture placement study</span>
           </div>
           <canvas
             id="scene-view"
@@ -185,7 +194,7 @@ import { studioModes } from "@data/slab-studio";
             aria-label="Application preview rendered with the selected area of the slab photo"
           ></canvas>
           <figcaption>
-            True photo texture in a schematic application view. No stock
+            The selected area of the original slab photograph is mapped onto a schematic model; this is not a furniture photograph. No stock
             availability or cutting feasibility is implied.
           </figcaption>
         </figure>
