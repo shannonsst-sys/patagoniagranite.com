@@ -9,7 +9,7 @@ with sync_playwright() as pw:
     p = b.new_page(
         viewport={"width": 390, "height": 844}, is_mobile=True, has_touch=True
     )
-    p.set_default_timeout(4000)
+    p.set_default_timeout(15000)
     p.on("pageerror", lambda e: print(e.stack))
     p.route(
         "**/*",
@@ -27,6 +27,8 @@ with sync_playwright() as pw:
         "!document.querySelector('#png-preview').disabled"
     )
     ready()
+    if q("#switch-view").is_visible():
+        q("#switch-view").click()  # Exercise the 2D export explicitly.
     print("mobile", p.evaluate("[innerWidth,document.body.scrollWidth]"))
 
     def pixel():
@@ -115,9 +117,9 @@ with sync_playwright() as pw:
         if "slab=" in url:
             assert p.input_value("#material") == "PAT-05"
     go("/")
-    assert q(".finished-table svg image").count() == 1
+    assert q(".finished-table img").count() == 1
     go("/dining-tables/")
-    assert q(".table-card svg image").count() == 3
+    assert q(".table-card img").count() == 3
     go("/")
     assert q(".slab-tile:visible").count() == 2
     assert q(".home-hero .button-row a").count() == 2

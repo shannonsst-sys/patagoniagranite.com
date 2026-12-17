@@ -58,11 +58,45 @@ export function initStudio() {
     el("corner-label").hidden = mode !== "table";
     el("base-label").hidden = !["table", "round", "oval"].includes(mode);
   }
+  const gl=el<HTMLCanvasElement>("table-view");
+  const toggle=el<HTMLButtonElement>("switch-view");
+  const cameras=document.querySelectorAll<HTMLButtonElement>("[data-camera]");
+  type Viewer=ReturnType<typeof import("./table-3d").createTable>;
+  let viewer:Viewer|undefined, pending=false, failed=false, prefer3D=true;
+  function fallback(){
+    failed=true;
+    showView();
+  }
+  gl.addEventListener("webglcontextlost",fallback);
+  function showView(){
+    const table=!el("base-label").hidden;
+    const active=table&&!download.disabled;
+    const visible=active&&prefer3D&&!failed&&!!viewer;
+    gl.hidden=!visible;scene.hidden=visible;
+    el("view-tools").hidden=!active;
+    toggle.hidden=failed;
+    toggle.textContent=prefer3D?"Show 2D":"Show 3D";
+    cameras.forEach(b=>b.hidden=!visible);
+    el("view-kind").textContent=visible?"3D concept":"2D concept";
+    download.textContent=visible?"Download 3D view PNG":"Download 2D view PNG";
+    el("view-help").textContent=failed?"3D unavailable (WebGL 2 or loading issue). Continue in 2D with all placement, export and quote controls.":visible?"Drag to rotate the camera. The cut stays fixed.":prefer3D?"Loading 3D · 2D available now.":"2D photo placement";
+    if(active&&prefer3D&&!pending&&!viewer&&!failed){
+      pending=true;
+      import("./table-3d").then(({createTable})=>{
+        if(failed)return;
+        viewer=createTable(gl,tx,fallback);
+        render();
+      }).catch(fallback);
+    }
+  }
+  toggle.onclick=()=>{prefer3D=!prefer3D;render()};
+  cameras.forEach(b=>b.onclick=()=>viewer?.view(b.dataset.camera!));
   const setButtons = (valid: boolean) => {
     if (!valid) quote.removeAttribute("href");
     quote.setAttribute("aria-disabled", String(!valid));
     quote.tabIndex = valid ? 0 : -1;
     download.disabled = !valid;
+    showView();
   };
   function shape(
     ctx: CanvasRenderingContext2D,
@@ -352,6 +386,9 @@ export function initStudio() {
     tc!.translate(-pos.x, -pos.y);
     tc!.drawImage(photo, sx, sy, sourceW, sourceH, 0, 0, sw, sh);
     renderScene(w, h, ellipse, radius);
+    if(viewer&&prefer3D&&!failed&&!el("base-label").hidden){
+      try{viewer.update({w,h,ellipse,radius,base:base.value})}catch{fallback()}
+    }
     state.textContent = `${slab.value} · ${w} × ${h} mm · ${a}° · Design preview`;
     quote.href =
       "/contact/?" +
@@ -459,12 +496,14 @@ export function initStudio() {
     if (quote.getAttribute("aria-disabled") === "true") ev.preventDefault();
   });
   download.addEventListener("click", () => {
-    scene.toBlob((blob) => {
+    const output=gl.hidden?scene:gl;
+    const filename=slab.value+"-"+mode+(gl.hidden?"-2D":"-3D")+"-concept.png";
+    output.toBlob((blob) => {
       if (!blob) return;
       const url = URL.createObjectURL(blob),
         a = document.createElement("a");
       a.href = url;
-      a.download = slab.value + "-" + mode + "-concept.png";
+      a.download = filename;
       a.click();
       setTimeout(() => URL.revokeObjectURL(url), 1000);
     }, "image/png");

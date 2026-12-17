@@ -185,14 +185,25 @@ import { studioModes } from "@data/slab-studio";
         <figure>
           <div class="figure-top">
             <h2>03 · See it in use</h2>
-            <span>Texture placement study</span>
+            <span id="view-kind">2D concept</span>
           </div>
+          <canvas id="table-view" width="1200" height="760" hidden aria-label="3D table preview. Drag to orbit or use the camera buttons."></canvas>
           <canvas
             id="scene-view"
             width="1200"
             height="760"
             aria-label="Application preview rendered with the selected area of the slab photo"
           ></canvas>
+          <div id="view-tools" hidden>
+            <div class="views">
+              <button type="button" id="switch-view">Show 2D</button>
+              <button type="button" data-camera="front">Front</button>
+              <button type="button" data-camera="side">Angle</button>
+              <button type="button" data-camera="top">Top</button>
+            </div>
+            <p id="view-help" role="status"></p>
+            <small>Illustrative proportions (typical model height 750 mm, top 30 mm). Edges extend the face photo. Actual side grain and engineering require confirmation.</small>
+          </div>
           <figcaption>
             The selected area of the original slab photograph is mapped onto a schematic model; this is not a furniture photograph. No stock
             availability or cutting feasibility is implied.
@@ -336,6 +347,26 @@ import { studioModes } from "@data/slab-studio";
     margin: 0;
     color: #63452e;
     font-weight: 600;
+  }
+  #table-view{cursor:grab;touch-action:pinch-zoom}
+  #table-view:active{cursor:grabbing}
+  .views{display:flex;gap:5px;flex-wrap:wrap;margin:.6rem 0}
+  .views button{background:#fffaf2;color:#392e22;border:1px solid #aa9985;min-height:44px;padding:0 .65rem;cursor:pointer;font:inherit;font-size:.83rem}
+  .views button:hover,.views button:first-child{background:#392e22;color:white}
+  #view-help,#view-tools small{font-size:.8rem;line-height:1.4}
+  #view-tools small{color:var(--muted)}
+  @media(min-width:1100px){
+    .displays{grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);align-items:start}
+    .displays>p,.displays>.button-row{grid-column:1/-1}
+    .displays figure{padding:.8rem}
+    .figure-top{flex-wrap:wrap}
+    .figure-top h2{font-size:1.35rem}
+    .displays{position:sticky;top:5rem}
+  }
+  @media(max-width:760px){
+    .displays figure{padding:.6rem}
+    .figure-top h2{font-size:1rem}
+    .views button{padding:0 .45rem}
   }
   .studio [hidden] {
     display: none !important;
