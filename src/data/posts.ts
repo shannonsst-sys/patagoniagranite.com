@@ -20,6 +20,45 @@ export type Post = {
 
 export const posts: Post[] = [
 {
+  "slug": "patagonia-granite-desktop-cable-grommet",
+  "title": "Patagonia Granite Desktops: How to Specify a Cable Grommet",
+  "description": "Choose a cable opening for a Patagonia granite desktop, mark its position on the slab photo and request an itemized fabrication quote.",
+  "date": "2026-12-17",
+  "readTime": "2 min",
+  "image": "/assets/images/products/patagonia-granite/patagonia-granite-slab-01-full.webp",
+  "slabLink": {
+    "href": "/slabs/patagonia-granite-slab-01/",
+    "label": "View the PAT-01 full slab before choosing a desktop crop"
+  },
+  "intro": "A brass cable ring can look perfectly placed on a desk elevation and still open directly above a drawer runner. Before approving a stone desktop, reconcile the hardware drawing, the cabinet plan and the actual slab photograph.",
+  "sections": [
+    {
+      "heading": "Use the cutout dimension from the hardware drawing",
+      "paragraphs": [
+        "The outside diameter of a trim ring describes what you see after installation. The hole underneath can be smaller. Send the exact hardware model and its template to the fabricator. For a powered insert, also show the housing below the top and the route for the cable. Have the installer check the clearance with the drawer fully open."
+      ]
+    },
+    {
+      "heading": "Compare two positions on the same slab",
+      "paragraphs": [
+        "Outline the desktop on a numbered full-slab photograph. Mark the seated side, the monitor footprint and the proposed opening at scale. If the ring would interrupt a crystal patch you chose the slab for, ask for an alternative overlay with the opening shifted along the back edge. Have the fabricator review each position against the actual stone, supports and edge distances before selecting one."
+      ]
+    },
+    {
+      "heading": "What to send with a desktop quote request",
+      "paragraphs": [
+        "Use the inquiry link on the PAT-01 slab page. Include the finished length and depth, exposed edges, hardware drawing, cabinet section and delivery destination. Ask for the slab crop and separate amounts for the opening, edge finishing and packing. Mark the drawing revision so the installer and fabricator approve the same hole position."
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "What if I have not chosen the grommet yet?",
+      "a": "Request a provisional desktop quote and identify the opening as pending hardware selection. Supply the final template before authorizing cutting."
+    }
+  ]
+},
+{
   "slug": "patagonia-granite-display-plinth",
   "title": "How to Specify a Patagonia Granite Display Plinth",
   "description": "Plan the four visible faces and top of a Patagonia Granite display plinth, compare vein placement and request a quote for the intended construction.",
