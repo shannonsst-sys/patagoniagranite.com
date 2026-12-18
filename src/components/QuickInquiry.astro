@@ -1,0 +1,122 @@
+---
+import { site } from '@data/site';
+import { slabs } from '@data/slabs';
+---
+<section id="quick" class="container" hidden aria-labelledby="request-title">
+  <div>
+    <p class="eyebrow">Patagonia Granite · TM Stone</p>
+    <h1 id="request-title"></h1>
+    <p id="request-copy"></p>
+  </div>
+  <form id="quick-form" action={site.formEndpoint} method="POST">
+    <input type="hidden" name="_subject"/>
+    <input type="hidden" name="message"/>
+    <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" class="trap" aria-hidden="true"/>
+    <label>Reply email <input name="email" type="email" required autocomplete="email"/></label>
+    <fieldset disabled hidden>
+      <legend>Estimate details</legend>
+      <label>What would you like priced?
+        <select name="application">
+          <option>Complete dining table</option>
+          <option>Stone top only</option>
+          <option>Slab supply</option>
+          <option>Kitchen island top</option>
+          <option>Kitchen countertop</option>
+          <option>Low upstand</option>
+          <option>Backsplash panel</option>
+          <option>Other stonework</option>
+        </select>
+      </label>
+      <label>Approximate size with units
+        <input name="dimensions" required pattern=".*[0-9].*" title="Include a measurement, for example 1800 × 900 mm" placeholder="e.g. 1800 × 900 mm" maxlength="120"/>
+      </label>
+      <div class="address">
+        <label>Delivery country<input name="destination" required pattern={/.*\S.*/.source} autocomplete="country-name" maxlength="100"/></label>
+        <label>Postcode (optional)<input name="postcode" autocomplete="postal-code" maxlength="20"/></label>
+      </div>
+    </fieldset>
+    <details open>
+      <summary>Slab reference and name (optional)</summary>
+    <label>Slab reference (optional)
+      <select name="material"><option value="">Any Patagonia slab</option>
+        {slabs.map(s=><option value={s.code}>{s.code} · {s.tone}</option>)}
+      </select>
+    </label>
+    <label>Name (optional)<input name="name" autocomplete="name" maxlength="100"/></label>
+    </details>
+    <button class="button" type="submit"></button>
+    <small>Sent via Formspree. TM Stone may email you about this request.</small>
+  </form>
+  <div class="more">
+    <a href="/contact/#quote-form">Send a detailed inquiry →</a>
+    <a href={`https://wa.me/${site.whatsapp}`} id="quick-wa">Ask on WhatsApp →</a>
+  </div>
+</section>
+<script is:inline>
+  (() => {
+    const params = new URLSearchParams(location.search);
+    const kind = params.get('request');
+    if (!['quote','photos'].includes(kind) || params.has('studio') || params.has('table') || location.hash === '#quote-form') return;
+    const estimate = kind === 'quote';
+    const form = document.getElementById('quick-form');
+    const fields = form.querySelector('fieldset');
+    const field = key => form.elements.namedItem(key);
+    const heading = estimate ? 'Get a quick quote' : 'Get current slab photos';
+    document.getElementById('request-title').textContent = heading;
+    document.getElementById('request-copy').textContent = estimate
+      ? 'Enter your email, rough size and country. Shipping is estimated by destination.'
+      : 'Just enter your email. We’ll check availability and share current photos and sizes.';
+    form.querySelector('details').open = params.has('slab');
+    fields.hidden = fields.disabled = !estimate;
+    form.querySelector('button').textContent = estimate ? 'Request an estimate' : 'Request slab photos';
+    field('_subject').value = 'Patagonia Granite · ' + (estimate ? 'Quick quote' : 'Current slab photos');
+    const slab = params.get('slab');
+    if (slab && Array.from(field('material').options).some(o=>o.value===slab)) field('material').value = slab;
+    const wa = document.getElementById('quick-wa');
+    const link = wa.href;
+    function update() {
+      const value = key => field(key).value.trim();
+      const stone = value('material') || 'Patagonia Granite';
+      const destination = [value('destination'),value('postcode')].filter(Boolean).join(' ');
+      const text = estimate
+        ? ['Please estimate ' + value('application') + ' using ' + stone + '.', value('dimensions'), destination].filter(Boolean).join('\n')
+        : 'Please send current slab photos and sizes for ' + stone + ' and confirm availability.';
+      field('message').value = text;
+      wa.href = link + '?text=' + encodeURIComponent(text);
+    }
+    form.addEventListener('input', update);
+    form.addEventListener('submit', update);
+    form.addEventListener('formdata', event => {
+      if (!field('name').value.trim()) event.formData.set('name',field('email').value.trim());
+    });
+    update();
+    document.getElementById('quick').hidden = false;
+  })();
+</script>
+<style>
+  #quick:not([hidden]){display:grid;gap:1rem;max-width:1000px;padding-block:clamp(1.5rem,5vw,5rem)}
+  #quick:not([hidden]) ~ :global(.detail){display:none}
+  :global(body:has(#quick:not([hidden])) .floating-actions){display:none}
+  #quick h1{color:#20342e;font-size:clamp(2.45rem,5vw,4.6rem)}
+  #quick p{max-width:39ch;margin:0 0 .6rem;color:#55534c;line-height:1.5}
+  #quick #request-copy{margin:.7rem 0 0}
+  form{min-width:0;display:grid;gap:.85rem;border:1px solid var(--line);padding:clamp(1rem,3vw,2rem);background:white}
+  fieldset{padding:0;margin:0;border:none;min-width:0}
+  fieldset:not([hidden]){display:grid;gap:.85rem}
+  legend{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+  summary{cursor:pointer;min-height:44px;line-height:1.35;padding:.7rem 0;font-size:.9rem}
+  details label+label{margin-top:.8rem}
+  details{min-width:0}
+  label{display:grid;gap:.25rem;min-width:0;font-size:.86rem;font-weight:600}
+  input,select{width:100%;min-width:0;background:white;border:1px solid #88887d;font:400 16px var(--sans);padding:.6rem;color:var(--ink);min-height:46px}
+  .address{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+  .trap{position:absolute;left:-9999px;width:1px}
+  form button.button{background:#20342e;color:white}
+  small{color:#55534c;font-size:.78rem}
+  .more a{display:flex;align-items:center;min-height:44px;text-decoration:underline;text-underline-offset:.3em}
+  #quick :focus-visible{outline:3px solid #805325;outline-offset:2px;scroll-margin:100px}
+  @media(min-width:800px){
+    #quick:not([hidden]){grid-template-columns:1fr 1.2fr;grid-template-rows:auto 1fr;column-gap:4vw}
+    form{grid-area:1/2/3/3}
+  }
+</style>
