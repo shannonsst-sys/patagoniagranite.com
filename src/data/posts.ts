@@ -20,6 +20,45 @@ export type Post = {
 
 export const posts: Post[] = [
 {
+  "slug": "patagonia-granite-dining-table-crop-approval",
+  "title": "Patagonia Granite Dining Tables: Approving the PAT-02 Crop",
+  "description": "Compare tabletop crops on PAT-02 and give your fabricator a clear record of which mineral features to retain before requesting a dining table estimate.",
+  "date": "2026-12-18",
+  "readTime": "2 min",
+  "image": "/assets/images/products/patagonia-granite/patagonia-granite-slab-01-full.webp",
+  "slabLink": {
+    "href": "/slabs/patagonia-granite-slab-02/",
+    "label": "Inspect the numbered PAT-02 slab and request current photos"
+  },
+  "intro": "A tabletop preview helps you decide where the strongest marking should sit. To carry that decision into a quote, the fabricator needs to know exactly which part of the numbered slab you selected.",
+  "sections": [
+    {
+      "heading": "Compare the view from the end seat",
+      "paragraphs": [
+        "Place two outlines of the same size on the full-slab image. Let one frame the boldest mineral patch in the middle and shift the other toward an end. Compare them with the dining chairs and a centerpiece in mind. For an oval top, trace the actual curve so you can see which markings disappear at the corners."
+      ]
+    },
+    {
+      "heading": "Translate the preferred view into a cutting reference",
+      "paragraphs": [
+        "Save the preferred preview and pair it with a straight-on slab photograph. Label the slab ID, finished length and width, outline revision and which end faces the room entrance. Circle one feature to preserve. Ask the fabricator to return an annotated crop showing usable boundaries before authorizing cutting."
+      ]
+    },
+    {
+      "heading": "Request an estimate for the same scope",
+      "paragraphs": [
+        "Open the PAT-02 slab page and request current photographs and an estimate. Attach the marked outline, specify the edge finish, and say whether you need a stone top only or a base as well. Give the destination and ask for packing and delivery as separate lines."
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Can the 3D view serve as my final cutting template?",
+      "a": "Use it to record the visual preference. Confirm final dimensions, slab identity and the fabricator’s marked drawing before releasing the top for cutting."
+    }
+  ]
+},
+{
   "slug": "patagonia-granite-desktop-cable-grommet",
   "title": "Patagonia Granite Desktops: How to Specify a Cable Grommet",
   "description": "Choose a cable opening for a Patagonia granite desktop, mark its position on the slab photo and request an itemized fabrication quote.",
