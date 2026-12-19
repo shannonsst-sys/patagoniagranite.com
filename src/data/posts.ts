@@ -993,4 +993,22 @@ export const posts: Post[] = [
       { q: 'Can vinegar be used for cleaning?', a: 'Use a neutral stone cleaner instead. Acidic products can affect sensitive minerals, treatments and adjacent materials.' },
     ]
   }
+{
+  "slug": "patagonia-granite-waterfall-return-layout",
+  "title": "How to Plan a Patagonia Granite Waterfall Return",
+  "description": "Compare the island top and waterfall side on one numbered Patagonia Granite slab photo, then request a coordinated cut layout and fabrication quote.",
+  "date": "2026-12-19",
+  "readTime": "3 min",
+  "image": "/assets/images/products/patagonia-granite/patagonia-granite-slab-01-full.webp",
+  "slabLink": {"href": "/slabs/patagonia-granite-slab-01/", "label": "Review the PAT-01 slab face and request current lot details"},
+  "intro": "A waterfall island makes the stone visible on both the horizontal top and the vertical end. The two pieces may come from different areas of a slab, so the layout should be approved as one composition rather than as separate cuts.",
+  "sections": [
+    {"heading":"Draw the finished island before choosing the crop","paragraphs":["Send the cabinet plan with the finished island length, depth and height. Mark the waterfall side, seating overhang, appliance openings and the direction from which people first see the island. Identify every exposed edge and show whether the waterfall reaches the floor or stops above a plinth."]},
+    {"heading":"Compare the top-to-side transition on the actual slab","paragraphs":["Ask the supplier to place both the top outline and the waterfall outline on the same straight-on photograph of the numbered slab. Mark the intended corner and show the direction of the mineral movement on each piece. Compare a layout that carries a prominent crystal toward the corner with one that keeps the top quieter. Do not assume a visually continuous match until the fabricator confirms the cut positions and available material."]},
+    {"heading":"Confirm the joint and support details","paragraphs":["Have the fabricator specify the corner joint, finished edge profile, substrate or support requirements and any reinforcement needed for the proposed construction. Confirm the details with the cabinetmaker and installer before cutting. If the waterfall is mitered or built up, show the finished dimensions separately from the nominal slab thickness."]},
+    {"heading":"Request a quote against one approved drawing","paragraphs":["Send the island plan, elevation, numbered slab reference, preferred finish, thickness, quantity and destination through the project inquiry page. Ask the supplier to identify the slab pieces on the layout and separate stone, fabrication, packing and freight in the quotation. Request a revised drawing if the selected slab cannot provide the approved composition."]}
+  ],
+  "comparison": {"title":"Waterfall island quote checklist","headers":["Item","Information to confirm","Why it matters"],"rows":[["Slab identity","Numbered full-face photo and dimensions","Connects the quote to a specific slab"],["Piece layout","Top and waterfall outlines on one image","Shows the intended visual transition"],["Edge and joint","Finished profile and corner detail","Defines visible fabrication work"],["Support","Cabinet and reinforcement drawing","Allows the workshop to review construction"],["Delivery scope","Packing and destination details","Makes supplier quotations comparable"]]},
+  "faqs": [{"q":"Can the top and waterfall come from different slabs?","a":"They can be separate pieces, but the visual relationship must be reviewed on the actual selected slab or slabs. Ask the fabricator to identify each piece and approve the layout before production."},{"q":"Does a waterfall edge always need a miter?","a":"Not necessarily. The suitable joint depends on the design, thickness, support and fabricator's method. Show the intended corner and ask the workshop to specify the construction."}]
+}
 ];
