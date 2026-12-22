@@ -992,7 +992,7 @@ export const posts: Post[] = [
       { q: 'Can I place a hot pan directly on it?', a: 'Natural granite is heat resistant, but trivets are still recommended to reduce localized thermal shock and protect treatments.' },
       { q: 'Can vinegar be used for cleaning?', a: 'Use a neutral stone cleaner instead. Acidic products can affect sensitive minerals, treatments and adjacent materials.' },
     ]
-  }
+  },
 {
   "slug": "patagonia-granite-waterfall-return-layout",
   "title": "How to Plan a Patagonia Granite Waterfall Return",
