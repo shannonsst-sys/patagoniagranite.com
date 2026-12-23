@@ -25,7 +25,7 @@ export const posts: Post[] = [
   "description": "Compare tabletop crops on PAT-02 and give your fabricator a clear record of which mineral features to retain before requesting a dining table estimate.",
   "date": "2026-12-18",
   "readTime": "2 min",
-  "image": "/assets/images/products/patagonia-granite/patagonia-granite-slab-01-full.webp",
+  "image": "/assets/images/products/patagonia-granite/patagonia-granite-slab-02-full.webp",
   "slabLink": {
     "href": "/slabs/patagonia-granite-slab-02/",
     "label": "Inspect the numbered PAT-02 slab and request current photos"
@@ -47,7 +47,7 @@ export const posts: Post[] = [
     {
       "heading": "Request an estimate for the same scope",
       "paragraphs": [
-        "Open the PAT-02 slab page and request current photographs and an estimate. Attach the marked outline, specify the edge finish, and say whether you need a stone top only or a base as well. Give the destination and ask for packing and delivery as separate lines."
+        "Open the PAT-02 slab page and request current photographs and an estimate. Paste a shareable link to the marked image in the detailed inquiry form, or send the image with the slab number PAT-02 via WhatsApp. Specify the edge finish and say whether you need a stone top only or a base as well. Give the destination and ask for packing and delivery as separate lines."
       ]
     }
   ],
